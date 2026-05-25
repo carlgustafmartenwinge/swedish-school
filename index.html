@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0058A3">
+<title>Älgis & Bo's Swedish Adventure</title>
+<style>
+:root {
+  --blue: #0058A3;
+  --blue-dark: #00417a;
+  --yellow: #FECC00;
+  --yellow-soft: #fff3b0;
+  --pink: #ff7ab6;
+  --green: #4ec27a;
+  --red: #ff5d4e;
+  --purple: #8a5cff;
+  --cream: #fff8e8;
+  --ink: #1a2330;
+  --ink-soft: #4a5568;
+  --card: #ffffff;
+  --shadow: 0 6px 0 rgba(0,0,0,0.08), 0 14px 28px rgba(0,0,0,0.10);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --font: 'Nunito', 'Comic Sans MS', 'Baloo', 'Trebuchet MS', system-ui, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%, #cfe8ff 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, #ffeac1 0%, transparent 40%),
+    linear-gradient(180deg, #eaf4ff 0%, #fff8e8 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select { font-family: inherit; }
+button {
+  cursor: pointer; border: none; background: none; padding: 0; color: inherit;
+}
+.app {
+  max-width: 900px; margin: 0 auto; padding: 20px 18px 80px;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.topbar .who { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.topbar .who .avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--yellow-soft);
+  display: grid; place-items: center; font-size: 20px;
+}
+.topbar .stats { display: flex; gap: 10px; font-weight: 800; }
+.chip { background: var(--yellow); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-weight: 800; }
+.chip.blue { background: var(--blue); color: white; }
+.chip.green { background: var(--green); color: white; }
+.chip.pink { background: var(--pink); color: white; }
+.chip.purple { background: var(--purple); color: white; }
+.chip.red { background: var(--red); color: white; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 22px; border-radius: 999px; font-weight: 800; font-size: 17px;
+  background: var(--blue); color: white; box-shadow: 0 5px 0 var(--blue-dark);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--blue-dark); }
+.btn.yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 5px 0 #c79e00; }
+.btn.yellow:active { box-shadow: 0 2px 0 #c79e00; }
+.btn.green { background: var(--green); box-shadow: 0 5px 0 #2f8a55; }
+.btn.green:active { box-shadow: 0 2px 0 #2f8a55; }
+.btn.red { background: var(--red); box-shadow: 0 5px 0 #b73c30; }
+.btn.red:active { box-shadow: 0 2px 0 #b73c30; }
+.btn.pink { background: var(--pink); color: white; box-shadow: 0 5px 0 #c14d8a; }
+.btn.pink:active { box-shadow: 0 2px 0 #c14d8a; }
+.btn.purple { background: var(--purple); box-shadow: 0 5px 0 #5e3dbf; }
+.btn.purple:active { box-shadow: 0 2px 0 #5e3dbf; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; border: 2px dashed #c5cad3; }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+.btn.big { padding: 18px 30px; font-size: 20px; }
+.card {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 22px; margin-bottom: 16px;
+}
+h1, h2, h3 { margin: 0 0 10px; }
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; color: var(--blue); }
+p { line-height: 1.5; }
+
+/* Home screen */
+.hero { display: flex; align-items: center; gap: 16px; padding: 18px; }
+.hero .mascots { flex: 0 0 180px; }
+.hero h1 { color: var(--blue); }
+.hero p { color: var(--ink-soft); }
+.profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 8px; }
+.profile {
+  background: white; border-radius: var(--radius); padding: 16px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer; transition: transform .15s ease;
+}
+.profile:hover { transform: translateY(-3px); }
+.profile .face { font-size: 54px; }
+.profile h3 { color: var(--ink); margin: 6px 0 4px; }
+.profile .tag { color: var(--ink-soft); font-size: 13px; }
+.profile .stars { color: var(--yellow); font-size: 18px; margin-top: 6px; }
+
+/* Calendar */
+.weekgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 8px; }
+.daycell {
+  position: relative; aspect-ratio: 1; border-radius: var(--radius-sm); background: #eef2f7;
+  display: grid; place-items: center; font-weight: 800; color: var(--ink-soft); cursor: pointer;
+  border: 3px solid transparent; transition: transform .1s ease;
+}
+.daycell:hover { transform: scale(1.04); }
+.daycell.done { background: var(--green); color: white; border-color: #2f8a55; }
+.daycell.today { background: var(--yellow); color: var(--ink); border-color: #c79e00; box-shadow: var(--shadow); }
+.daycell.locked { opacity: 0.55; cursor: not-allowed; }
+.daycell .star { position: absolute; top: 2px; right: 4px; font-size: 12px; }
+.weeklabel { font-weight: 800; color: var(--blue); margin: 14px 0 6px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink-soft); margin-top: 8px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+/* Lesson screen */
+.lessonhead { display: flex; align-items: center; gap: 12px; }
+.lessonhead .num {
+  width: 54px; height: 54px; border-radius: 50%; background: var(--yellow);
+  display: grid; place-items: center; font-weight: 900; font-size: 22px;
+}
+.lessonhead h2 { color: var(--blue); }
+.subnav { display: flex; gap: 8px; margin: 10px 0 16px; flex-wrap: wrap; }
+.subnav button {
+  background: #eef2f7; padding: 8px 12px; border-radius: 999px; font-weight: 700; color: var(--ink-soft);
+}
+.subnav button.active { background: var(--blue); color: white; }
+.subnav button.done { background: var(--green); color: white; }
+
+/* Flashcard */
+.flash {
+  background: linear-gradient(135deg, #fff 0%, #fff8e8 100%);
+  border-radius: var(--radius); padding: 30px 20px; text-align: center;
+  min-height: 220px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  border: 4px solid var(--yellow);
+}
+.flash .sv { font-size: 44px; font-weight: 900; color: var(--blue); }
+.flash .en { font-size: 22px; color: var(--ink-soft); }
+.flash .ipa { font-size: 16px; color: var(--ink-soft); font-style: italic; }
+.flash .emoji { font-size: 60px; }
+.flashrow { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+/* Vocab grid */
+.vocabgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.vocabcard {
+  background: white; border-radius: var(--radius-sm); padding: 12px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer; transition: transform .1s ease;
+  border: 3px solid transparent;
+}
+.vocabcard:hover { transform: translateY(-2px); border-color: var(--yellow); }
+.vocabcard .emoji { font-size: 36px; }
+.vocabcard .sv { font-weight: 900; color: var(--blue); margin-top: 4px; }
+.vocabcard .en { font-size: 12px; color: var(--ink-soft); }
+
+/* Quiz */
+.qchoices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.qchoice {
+  background: white; border: 3px solid #eef2f7; padding: 18px; border-radius: var(--radius-sm);
+  font-weight: 800; font-size: 18px; text-align: center; cursor: pointer; transition: transform .08s ease;
+}
+.qchoice:hover { transform: scale(1.02); border-color: var(--blue); }
+.qchoice.correct { background: var(--green); color: white; border-color: #2f8a55; animation: pop .3s ease; }
+.qchoice.wrong { background: var(--red); color: white; border-color: #b73c30; animation: shake .3s ease; }
+@keyframes pop { 0% {transform: scale(1);} 50% {transform: scale(1.08);} 100% {transform: scale(1);} }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+
+/* Game shared */
+.gamebox { min-height: 320px; }
+.matchgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.matchtile {
+  background: var(--blue); color: white; padding: 14px; border-radius: var(--radius-sm);
+  font-weight: 800; text-align: center; cursor: pointer; transition: transform .08s ease;
+  min-height: 60px; display: grid; place-items: center;
+}
+.matchtile.en { background: var(--pink); }
+.matchtile.picked { background: var(--yellow); color: var(--ink); transform: scale(1.05); }
+.matchtile.matched { background: var(--green); }
+.matchtile.gone { visibility: hidden; }
+
+/* Whack mole hunt */
+.hunt { position: relative; height: 320px; background: linear-gradient(180deg, #b6e3a0 0%, #4ec27a 100%); border-radius: var(--radius); overflow: hidden; }
+.hunt .mole {
+  position: absolute; width: 90px; height: 90px; border-radius: 50%; background: white; color: var(--blue);
+  display: grid; place-items: center; font-weight: 900; font-size: 18px; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .15s ease;
+}
+.hunt .mole:hover { transform: scale(1.05); }
+
+/* Memory pairs */
+.memgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.memcard {
+  aspect-ratio: 1; background: var(--blue); border-radius: var(--radius-sm); cursor: pointer;
+  display: grid; place-items: center; color: white; font-weight: 900; font-size: 14px; text-align: center;
+  padding: 6px; transition: transform .2s ease; perspective: 800px;
+}
+.memcard.flipped { background: var(--yellow); color: var(--ink); transform: rotateY(0deg); }
+.memcard.matched { background: var(--green); color: white; }
+
+/* Drag-drop sentence builder */
+.sentencebox {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 16px; min-height: 60px;
+  border: 3px dashed var(--blue); display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.wordpool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.wordchip {
+  background: var(--blue); color: white; padding: 10px 14px; border-radius: 999px;
+  font-weight: 800; cursor: pointer; transition: transform .1s ease;
+}
+.wordchip:hover { transform: translateY(-2px); }
+.wordchip.placed { background: var(--green); }
+
+/* Fact card */
+.fact {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%); color: white;
+  border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+}
+.fact h3 { color: white; }
+.fact .icon { font-size: 40px; }
+
+/* Reward overlay */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: grid; place-items: center;
+  z-index: 1000; padding: 20px;
+}
+.overlay .panel {
+  background: white; border-radius: var(--radius); padding: 26px; text-align: center; max-width: 420px;
+  animation: pop .4s ease;
+}
+.overlay .big { font-size: 64px; }
+.confetti { position: fixed; pointer-events: none; inset: 0; z-index: 999; overflow: hidden; }
+.confetti span {
+  position: absolute; width: 10px; height: 14px; top: -20px; animation: fall 2.5s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Free play menu */
+.freegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.freecard {
+  background: white; border-radius: var(--radius); padding: 18px; text-align: center; cursor: pointer;
+  box-shadow: var(--shadow); transition: transform .15s ease;
+}
+.freecard:hover { transform: translateY(-4px); }
+.freecard .big { font-size: 56px; }
+
+/* Zoo */
+.zoo { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.zooanim {
+  background: linear-gradient(180deg, #d8f0c2 0%, #b6e3a0 100%); border-radius: var(--radius-sm);
+  padding: 14px; text-align: center; cursor: pointer; transition: transform .1s ease;
+}
+.zooanim:hover { transform: scale(1.05); }
+.zooanim .e { font-size: 44px; }
+.zooanim .n { font-weight: 900; color: var(--blue); }
+
+/* Fika shop */
+.shopgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.shopitem {
+  background: white; border-radius: var(--radius-sm); padding: 12px; text-align: center;
+  box-shadow: var(--shadow); cursor: pointer;
+}
+.shopitem .e { font-size: 40px; }
+.shopitem .n { font-weight: 800; color: var(--blue); }
+
+/* Mascot bubble */
+.bubble {
+  position: relative; background: white; border-radius: var(--radius); padding: 14px 18px;
+  box-shadow: var(--shadow); margin: 10px 0;
+}
+.bubble::before {
+  content: ""; position: absolute; left: -10px; top: 24px;
+  border-style: solid; border-width: 10px 14px 10px 0; border-color: transparent white transparent transparent;
+}
+.bubblewrap { display: flex; gap: 10px; align-items: flex-start; }
+.bubblewrap .mini { flex: 0 0 64px; }
+
+/* Reading sign */
+.sign {
+  background: white; border: 6px solid var(--red); padding: 14px 22px; display: inline-block;
+  border-radius: 12px; font-weight: 900; color: var(--ink); font-size: 24px; letter-spacing: 1px;
+}
+
+/* Progress bar */
+.bar { height: 14px; background: #eef2f7; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.bar > div { height: 100%; background: linear-gradient(90deg, var(--green), #2f8a55); transition: width .4s ease; }
+
+/* Switch */
+.tabs { display: flex; gap: 6px; background: #eef2f7; padding: 4px; border-radius: 999px; margin-bottom: 14px; }
+.tabs button { flex: 1; padding: 10px; border-radius: 999px; font-weight: 800; color: var(--ink-soft); }
+.tabs button.active { background: white; color: var(--blue); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+.hidden { display: none !important; }
+
+.foot { text-align: center; color: var(--ink-soft); font-size: 12px; margin-top: 30px; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .hero { flex-direction: column; text-align: center; }
+  .hero .mascots { flex: 0; }
+  .flash .sv { font-size: 36px; }
+  .qchoices { grid-template-columns: 1fr; }
+  .memgrid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Mascot SVG library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Älgis the moose -->
+    <symbol id="algis" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="180" rx="60" ry="8" fill="rgba(0,0,0,0.12)"/>
+      <!-- antlers -->
+      <path d="M65 55 Q 45 30 30 35 Q 40 45 55 60 M70 50 Q 60 25 70 15 Q 78 30 80 55" stroke="#7a5230" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M135 55 Q 155 30 170 35 Q 160 45 145 60 M130 50 Q 140 25 130 15 Q 122 30 120 55" stroke="#7a5230" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- head -->
+      <ellipse cx="100" cy="105" rx="55" ry="60" fill="#a3704a"/>
+      <ellipse cx="100" cy="135" rx="40" ry="35" fill="#c89169"/>
+      <!-- ears -->
+      <ellipse cx="55" cy="80" rx="14" ry="22" fill="#a3704a"/>
+      <ellipse cx="145" cy="80" rx="14" ry="22" fill="#a3704a"/>
+      <ellipse cx="55" cy="82" rx="7" ry="14" fill="#ffb6c1"/>
+      <ellipse cx="145" cy="82" rx="7" ry="14" fill="#ffb6c1"/>
+      <!-- eyes -->
+      <circle cx="80" cy="100" r="9" fill="white"/>
+      <circle cx="120" cy="100" r="9" fill="white"/>
+      <circle cx="82" cy="102" r="5" fill="#1a2330"/>
+      <circle cx="122" cy="102" r="5" fill="#1a2330"/>
+      <circle cx="83" cy="100" r="2" fill="white"/>
+      <circle cx="123" cy="100" r="2" fill="white"/>
+      <!-- nose -->
+      <ellipse cx="100" cy="138" rx="10" ry="7" fill="#1a2330"/>
+      <!-- smile -->
+      <path d="M85 152 Q 100 162 115 152" stroke="#1a2330" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- cheeks -->
+      <circle cx="65" cy="135" r="8" fill="#ff7ab6" opacity="0.5"/>
+      <circle cx="135" cy="135" r="8" fill="#ff7ab6" opacity="0.5"/>
+    </symbol>
+
+    <!-- Bo the Viking kid -->
+    <symbol id="bo" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="185" rx="55" ry="6" fill="rgba(0,0,0,0.12)"/>
+      <!-- body -->
+      <rect x="65" y="120" width="70" height="55" rx="14" fill="#4ec27a"/>
+      <!-- belt -->
+      <rect x="65" y="155" width="70" height="10" fill="#7a5230"/>
+      <circle cx="100" cy="160" r="4" fill="#FECC00"/>
+      <!-- head -->
+      <circle cx="100" cy="85" r="50" fill="#ffd9b3"/>
+      <!-- hair -->
+      <path d="M55 75 Q 60 35 100 30 Q 140 35 145 75 L 138 80 Q 130 50 100 45 Q 70 50 62 80 Z" fill="#d4a04a"/>
+      <!-- braids -->
+      <path d="M55 80 Q 40 105 50 130" stroke="#d4a04a" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M145 80 Q 160 105 150 130" stroke="#d4a04a" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <!-- helmet -->
+      <ellipse cx="100" cy="48" rx="48" ry="20" fill="#9aa3b0"/>
+      <rect x="55" y="42" width="90" height="12" fill="#9aa3b0"/>
+      <ellipse cx="100" cy="46" rx="48" ry="6" fill="#c0c8d4"/>
+      <!-- horns -->
+      <path d="M60 45 Q 45 28 32 38" stroke="#fff8e8" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M140 45 Q 155 28 168 38" stroke="#fff8e8" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <!-- eyes -->
+      <circle cx="83" cy="90" r="6" fill="#1a2330"/>
+      <circle cx="117" cy="90" r="6" fill="#1a2330"/>
+      <circle cx="85" cy="88" r="2" fill="white"/>
+      <circle cx="119" cy="88" r="2" fill="white"/>
+      <!-- cheeks -->
+      <circle cx="72" cy="105" r="6" fill="#ff7ab6" opacity="0.6"/>
+      <circle cx="128" cy="105" r="6" fill="#ff7ab6" opacity="0.6"/>
+      <!-- smile -->
+      <path d="M85 110 Q 100 122 115 110" stroke="#1a2330" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Mini logo combining both -->
+    <symbol id="dyad" viewBox="0 0 400 200">
+      <use href="#algis" x="0" y="0" width="180" height="200"/>
+      <use href="#bo" x="200" y="0" width="180" height="200"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app"></div>
+
+<script>
+"use strict";
+
+/* ===================== DATA ===================== */
+
+const PROFILES_DEFAULT = [
+  { id: "elisabeth", name: "Elisabeth", age: 10, face: "👧", color: "purple", level: "advanced" },
+  { id: "isabelle",  name: "Isabelle",  age: 8,  face: "🧒", color: "pink",   level: "medium" },
+  { id: "victoria",  name: "Victoria",  age: 6,  face: "👶", color: "yellow", level: "easy" }
+];
+
+// helpful pronunciation hints (kid-friendly, not strict IPA)
+const PR = (s) => s;
+
+/* Curriculum: 49 days. Each day has theme, vocab (sv, en, emoji, hint), phrase, grammar nugget, fact, quiz auto-generated. */
+const DAYS = [
+  // ===== WEEK 1: Greetings & Family =====
+  { day:1, week:1, theme:"Hello & Goodbye", title:"Say hi to Älgis!",
+    vocab:[
+      {sv:"Hej",en:"Hi",emoji:"👋",hint:"hey"},
+      {sv:"Hej då",en:"Bye",emoji:"👋",hint:"hey-DOH"},
+      {sv:"Tack",en:"Thanks",emoji:"🙏",hint:"tack"},
+      {sv:"Snälla",en:"Please",emoji:"😊",hint:"SNEL-la"},
+      {sv:"Ja",en:"Yes",emoji:"✅",hint:"yah"},
+      {sv:"Nej",en:"No",emoji:"❌",hint:"nay"}
+    ],
+    phrase:{sv:"Hej! Tack snälla!", en:"Hi! Thanks please!"},
+    grammar:"Swedish has the same alphabet as English plus three extra letters: å, ä, ö. Watch for them!",
+    fact:{icon:"🇸🇪", title:"The Swedish flag", body:"Blue with a yellow cross. It's one of the oldest flag designs in the world!"}
+  },
+  { day:2, week:1, theme:"Your name", title:"What is your name?",
+    vocab:[
+      {sv:"Jag",en:"I",emoji:"👤",hint:"yog"},
+      {sv:"heter",en:"am called",emoji:"📛",hint:"HET-ter"},
+      {sv:"Vad",en:"What",emoji:"❓",hint:"vahd"},
+      {sv:"du",en:"you",emoji:"👉",hint:"doo"},
+      {sv:"och",en:"and",emoji:"➕",hint:"ock"},
+      {sv:"trevligt",en:"nice",emoji:"😊",hint:"TREV-litt"}
+    ],
+    phrase:{sv:"Jag heter Älgis. Vad heter du?", en:"My name is Älgis. What is your name?"},
+    grammar:"To say your name in Swedish, say 'Jag heter' which literally means 'I am called'.",
+    fact:{icon:"🏰", title:"Sweden is big", body:"Sweden is the 5th largest country in Europe. It is shaped like a long carrot."}
+  },
+  { day:3, week:1, theme:"Family basics", title:"Mamma, pappa, syster, bror",
+    vocab:[
+      {sv:"mamma",en:"mom",emoji:"👩",hint:"MAM-ma"},
+      {sv:"pappa",en:"dad",emoji:"👨",hint:"PAP-pa"},
+      {sv:"syster",en:"sister",emoji:"👧",hint:"SIS-ter"},
+      {sv:"bror",en:"brother",emoji:"👦",hint:"broor"},
+      {sv:"familj",en:"family",emoji:"👨‍👩‍👧",hint:"fa-MILJ"},
+      {sv:"hund",en:"dog",emoji:"🐶",hint:"hund"}
+    ],
+    phrase:{sv:"Min mamma och min pappa.", en:"My mom and my dad."},
+    grammar:"'Min' means 'my'. Use 'min' for most family words: min mamma, min pappa, min syster.",
+    fact:{icon:"🐶", title:"Dog love", body:"Swedes love dogs. There is one dog for every nine people in Sweden!"}
+  },
+  { day:4, week:1, theme:"Grandparents", title:"Mormor and Farfar",
+    vocab:[
+      {sv:"mormor",en:"grandma (mom's mom)",emoji:"👵",hint:"MOR-mor"},
+      {sv:"morfar",en:"grandpa (mom's dad)",emoji:"👴",hint:"MOR-far"},
+      {sv:"farmor",en:"grandma (dad's mom)",emoji:"👵",hint:"FAR-mor"},
+      {sv:"farfar",en:"grandpa (dad's dad)",emoji:"👴",hint:"FAR-far"},
+      {sv:"moster",en:"aunt (mom's side)",emoji:"👩",hint:"MOS-ter"},
+      {sv:"morbror",en:"uncle (mom's side)",emoji:"👨",hint:"MOR-broor"}
+    ],
+    phrase:{sv:"Hej mormor! Hej morfar!", en:"Hi grandma! Hi grandpa!"},
+    grammar:"Swedish grandparent names tell you which side: mor = mom side, far = dad side. So 'mormor' = mom's mom!",
+    fact:{icon:"☕", title:"Fika time", body:"Swedes love 'fika' which is a coffee break with cake. Grandparents will offer you a bulle!"}
+  },
+  { day:5, week:1, theme:"Cousins & home", title:"My cousin and our house",
+    vocab:[
+      {sv:"kusin",en:"cousin",emoji:"🧒",hint:"ku-SEEN"},
+      {sv:"hus",en:"house",emoji:"🏠",hint:"hoos"},
+      {sv:"hem",en:"home",emoji:"🛋️",hint:"hem"},
+      {sv:"katt",en:"cat",emoji:"🐱",hint:"kat"},
+      {sv:"vän",en:"friend",emoji:"🧑‍🤝‍🧑",hint:"venn"},
+      {sv:"min",en:"my",emoji:"☝️",hint:"min"}
+    ],
+    phrase:{sv:"Min kusin är min vän.", en:"My cousin is my friend."},
+    grammar:"'är' means 'is' or 'are'. Jag är = I am. Du är = You are.",
+    fact:{icon:"🏡", title:"Red houses", body:"Many Swedish country houses are bright red with white trim. The paint is called 'Falu rödfärg' from a copper mine."}
+  },
+  { day:6, week:1, theme:"How are you?", title:"Hur mår du?",
+    vocab:[
+      {sv:"Hur",en:"How",emoji:"❔",hint:"hoor"},
+      {sv:"mår",en:"feel",emoji:"❤️",hint:"more"},
+      {sv:"bra",en:"good",emoji:"😄",hint:"brah"},
+      {sv:"dålig",en:"bad",emoji:"☹️",hint:"DOH-lig"},
+      {sv:"trött",en:"tired",emoji:"😴",hint:"trrert"},
+      {sv:"glad",en:"happy",emoji:"😊",hint:"glahd"}
+    ],
+    phrase:{sv:"Hur mår du? Jag mår bra, tack!", en:"How are you? I am good, thanks!"},
+    grammar:"'Bra' means good and 'jättebra' (yet-eh-bra) means really good. Add 'jätte-' for super!",
+    fact:{icon:"🎶", title:"ABBA", body:"The famous band ABBA is Swedish. Songs like Mamma Mia and Dancing Queen come from Sweden."}
+  },
+  { day:7, week:1, theme:"Week 1 review", title:"Meet grandma role-play",
+    vocab:[
+      {sv:"välkommen",en:"welcome",emoji:"🤗",hint:"VEL-kommen"},
+      {sv:"vi",en:"we",emoji:"👥",hint:"vee"},
+      {sv:"ses",en:"see each other",emoji:"👀",hint:"sehs"},
+      {sv:"snart",en:"soon",emoji:"⏰",hint:"snart"},
+      {sv:"god natt",en:"good night",emoji:"🌙",hint:"good naht"},
+      {sv:"god morgon",en:"good morning",emoji:"☀️",hint:"good MOR-gon"}
+    ],
+    phrase:{sv:"Hej mormor! Jag heter Elisabeth. Hur mår du?", en:"Hi grandma! My name is Elisabeth. How are you?"},
+    grammar:"Big review: Hej + name + Hur mår du. You can already say hi to anyone!",
+    fact:{icon:"🌳", title:"Allemansrätten", body:"In Sweden you have 'the right to roam'. You can walk in any forest, even if someone owns the land. Just be kind!"}
+  },
+
+  // ===== WEEK 2: Numbers, Colors, Weather, Days =====
+  { day:8, week:2, theme:"Numbers 1-5", title:"Ett, två, tre!",
+    vocab:[
+      {sv:"ett",en:"one",emoji:"1️⃣",hint:"et"},
+      {sv:"två",en:"two",emoji:"2️⃣",hint:"tvoh"},
+      {sv:"tre",en:"three",emoji:"3️⃣",hint:"tray"},
+      {sv:"fyra",en:"four",emoji:"4️⃣",hint:"FEER-ah"},
+      {sv:"fem",en:"five",emoji:"5️⃣",hint:"fem"},
+      {sv:"noll",en:"zero",emoji:"0️⃣",hint:"noll"}
+    ],
+    phrase:{sv:"Ett, två, tre, fyra, fem!", en:"One, two, three, four, five!"},
+    grammar:"Count on your fingers. 'Ett' is used for things, 'en' is used for people (we'll learn later).",
+    fact:{icon:"🏒", title:"Sport country", body:"Sweden is huge on ice hockey, football, and skiing. Many NHL stars come from Sweden!"}
+  },
+  { day:9, week:2, theme:"Numbers 6-10", title:"Sex, sju, åtta!",
+    vocab:[
+      {sv:"sex",en:"six",emoji:"6️⃣",hint:"sex"},
+      {sv:"sju",en:"seven",emoji:"7️⃣",hint:"hwoo"},
+      {sv:"åtta",en:"eight",emoji:"8️⃣",hint:"OT-ta"},
+      {sv:"nio",en:"nine",emoji:"9️⃣",hint:"NEE-oh"},
+      {sv:"tio",en:"ten",emoji:"🔟",hint:"TEE-oh"},
+      {sv:"år",en:"years",emoji:"🎂",hint:"oar"}
+    ],
+    phrase:{sv:"Jag är sex år. Jag är åtta år. Jag är tio år.", en:"I am six. I am eight. I am ten."},
+    grammar:"To say your age: 'Jag är ___ år'. Try it for each sister!",
+    fact:{icon:"🎂", title:"Birthday songs", body:"On birthdays Swedes sing 'Ja må han/hon leva'. They also wake you up with breakfast in bed!"}
+  },
+  { day:10, week:2, theme:"Colors", title:"Röd, blå, gul",
+    vocab:[
+      {sv:"röd",en:"red",emoji:"🔴",hint:"rerd"},
+      {sv:"blå",en:"blue",emoji:"🔵",hint:"bloh"},
+      {sv:"gul",en:"yellow",emoji:"🟡",hint:"gool"},
+      {sv:"grön",en:"green",emoji:"🟢",hint:"grern"},
+      {sv:"vit",en:"white",emoji:"⚪",hint:"veet"},
+      {sv:"svart",en:"black",emoji:"⚫",hint:"svart"}
+    ],
+    phrase:{sv:"Flaggan är blå och gul.", en:"The flag is blue and yellow."},
+    grammar:"Colors come after 'är'. 'Huset är rött' = 'The house is red'.",
+    fact:{icon:"🚗", title:"Volvo", body:"Volvo cars and Spotify both come from Sweden. So does the zipper, the safety belt, and TetraPak!"}
+  },
+  { day:11, week:2, theme:"Days of the week", title:"Måndag, tisdag...",
+    vocab:[
+      {sv:"måndag",en:"Monday",emoji:"🌙",hint:"MON-dag"},
+      {sv:"tisdag",en:"Tuesday",emoji:"📅",hint:"TEES-dag"},
+      {sv:"onsdag",en:"Wednesday",emoji:"📅",hint:"ONS-dag"},
+      {sv:"torsdag",en:"Thursday",emoji:"⚡",hint:"TORS-dag"},
+      {sv:"fredag",en:"Friday",emoji:"🎉",hint:"FRAY-dag"},
+      {sv:"lördag",en:"Saturday",emoji:"🍿",hint:"LERR-dag"},
+      {sv:"söndag",en:"Sunday",emoji:"☀️",hint:"SERN-dag"}
+    ],
+    phrase:{sv:"Idag är det fredag!", en:"Today is Friday!"},
+    grammar:"'Torsdag' means Thor's day. Yes, Thor the Viking thunder god! Days are not capitalized in Swedish.",
+    fact:{icon:"🍬", title:"Lördagsgodis", body:"Swedish kids get a bag of candy every Saturday. It's called 'lördagsgodis'."}
+  },
+  { day:12, week:2, theme:"Weather", title:"Sol, regn, snö",
+    vocab:[
+      {sv:"sol",en:"sun",emoji:"☀️",hint:"sohl"},
+      {sv:"regn",en:"rain",emoji:"🌧️",hint:"rengn"},
+      {sv:"snö",en:"snow",emoji:"❄️",hint:"snerr"},
+      {sv:"varm",en:"warm",emoji:"🥵",hint:"varm"},
+      {sv:"kall",en:"cold",emoji:"🥶",hint:"kall"},
+      {sv:"vind",en:"wind",emoji:"💨",hint:"vind"}
+    ],
+    phrase:{sv:"Solen skiner. Det är varmt!", en:"The sun is shining. It is warm!"},
+    grammar:"'Det är' means 'it is'. Use it for weather: Det är kallt, det är varmt.",
+    fact:{icon:"🌅", title:"Midnight sun", body:"In far north Sweden the sun never sets in summer. You can play at midnight in daylight!"}
+  },
+  { day:13, week:2, theme:"Months & seasons", title:"Sommar, vinter",
+    vocab:[
+      {sv:"sommar",en:"summer",emoji:"🌞",hint:"SOM-mar"},
+      {sv:"vinter",en:"winter",emoji:"⛄",hint:"VIN-ter"},
+      {sv:"höst",en:"autumn",emoji:"🍂",hint:"herst"},
+      {sv:"vår",en:"spring",emoji:"🌸",hint:"vohr"},
+      {sv:"juli",en:"July",emoji:"🏖️",hint:"YOO-lee"},
+      {sv:"juni",en:"June",emoji:"🌳",hint:"YOO-nee"}
+    ],
+    phrase:{sv:"Sommar i Sverige är bäst!", en:"Summer in Sweden is the best!"},
+    grammar:"Months are like in English but lowercase: januari, februari, mars, april...",
+    fact:{icon:"🌲", title:"Forests", body:"More than half of Sweden is covered in forest. There are more trees than people, way more!"}
+  },
+  { day:14, week:2, theme:"Week 2 review", title:"Tell time and age",
+    vocab:[
+      {sv:"klocka",en:"clock",emoji:"🕐",hint:"KLOCK-a"},
+      {sv:"idag",en:"today",emoji:"📆",hint:"ee-DAG"},
+      {sv:"imorgon",en:"tomorrow",emoji:"➡️",hint:"ee-MOR-gon"},
+      {sv:"igår",en:"yesterday",emoji:"⬅️",hint:"ee-GOAR"},
+      {sv:"vacker",en:"beautiful",emoji:"🌷",hint:"VACK-er"},
+      {sv:"kul",en:"fun",emoji:"🎈",hint:"kool"}
+    ],
+    phrase:{sv:"Idag är det måndag och solen skiner.", en:"Today is Monday and the sun is shining."},
+    grammar:"Putting it together: day + weather + feeling. You can already chat about your day!",
+    fact:{icon:"🏰", title:"Stockholm", body:"The capital is Stockholm, built on 14 islands connected by 57 bridges. It's a city on water!"}
+  },
+
+  // ===== WEEK 3: Food, Fika, Ordering =====
+  { day:15, week:3, theme:"Food basics", title:"Mat och dricka",
+    vocab:[
+      {sv:"mat",en:"food",emoji:"🍽️",hint:"maht"},
+      {sv:"äta",en:"to eat",emoji:"😋",hint:"EH-ta"},
+      {sv:"dricka",en:"to drink",emoji:"🥤",hint:"DRICK-a"},
+      {sv:"god",en:"tasty",emoji:"😋",hint:"good"},
+      {sv:"hungrig",en:"hungry",emoji:"🤤",hint:"HUNG-rig"},
+      {sv:"törstig",en:"thirsty",emoji:"💧",hint:"TERS-tig"}
+    ],
+    phrase:{sv:"Jag är hungrig. Maten är god!", en:"I am hungry. The food is tasty!"},
+    grammar:"'God' for tasty food, 'gott' for it-is-tasty: 'Det är gott!'",
+    fact:{icon:"🍽️", title:"Three meals", body:"Swedes call lunch 'lunch' and dinner 'middag'. They eat dinner early, often at 5 or 6 pm."}
+  },
+  { day:16, week:3, theme:"Drinks", title:"Vatten, mjölk, saft",
+    vocab:[
+      {sv:"vatten",en:"water",emoji:"💧",hint:"VAT-ten"},
+      {sv:"mjölk",en:"milk",emoji:"🥛",hint:"myerlk"},
+      {sv:"juice",en:"juice",emoji:"🧃",hint:"yoos"},
+      {sv:"saft",en:"berry cordial",emoji:"🍹",hint:"saft"},
+      {sv:"kaffe",en:"coffee",emoji:"☕",hint:"KAF-feh"},
+      {sv:"te",en:"tea",emoji:"🍵",hint:"tay"}
+    ],
+    phrase:{sv:"Kan jag få vatten, tack?", en:"Can I have water, please?"},
+    grammar:"'Kan jag få ___?' = 'Can I have ___?' Use this for everything you want!",
+    fact:{icon:"💧", title:"Tap water", body:"Swedish tap water is super clean. You can drink it straight from any tap, even in the wilderness sometimes!"}
+  },
+  { day:17, week:3, theme:"Sweet fika", title:"Glass och kanelbulle",
+    vocab:[
+      {sv:"glass",en:"ice cream",emoji:"🍦",hint:"glass"},
+      {sv:"kaka",en:"cookie/cake",emoji:"🍪",hint:"KAH-ka"},
+      {sv:"bulle",en:"bun",emoji:"🥯",hint:"BULL-eh"},
+      {sv:"kanelbulle",en:"cinnamon bun",emoji:"🥮",hint:"ka-NEL-bull-eh"},
+      {sv:"choklad",en:"chocolate",emoji:"🍫",hint:"shoh-KLAD"},
+      {sv:"godis",en:"candy",emoji:"🍬",hint:"GOO-dis"}
+    ],
+    phrase:{sv:"Jag vill ha en glass och en bulle, tack!", en:"I want an ice cream and a bun, please!"},
+    grammar:"'Jag vill ha ___' = 'I want ___'. Add 'snälla' or 'tack' to be polite.",
+    fact:{icon:"🥮", title:"Kanelbulle day", body:"Sweden has a national Cinnamon Bun Day on October 4th. The world's longest one was over 1.6 miles long!"}
+  },
+  { day:18, week:3, theme:"Classic dishes", title:"Köttbullar!",
+    vocab:[
+      {sv:"köttbullar",en:"meatballs",emoji:"🍝",hint:"SHERT-bull-ar"},
+      {sv:"potatis",en:"potato",emoji:"🥔",hint:"po-TAH-tis"},
+      {sv:"lingon",en:"lingonberry",emoji:"🔴",hint:"LING-on"},
+      {sv:"knäckebröd",en:"crispbread",emoji:"🍞",hint:"KNECK-eh-brerd"},
+      {sv:"ost",en:"cheese",emoji:"🧀",hint:"oost"},
+      {sv:"smör",en:"butter",emoji:"🧈",hint:"smerr"}
+    ],
+    phrase:{sv:"Köttbullar med potatis och lingon, tack!", en:"Meatballs with potatoes and lingonberries, please!"},
+    grammar:"'med' = 'with'. Köttbullar med potatis = meatballs with potatoes.",
+    fact:{icon:"🍝", title:"Meatballs origin", body:"Swedish meatballs are tiny and served with sweet lingonberry jam. They're loved at home, not just at IKEA!"}
+  },
+  { day:19, week:3, theme:"Fruit & berries", title:"Äpple och blåbär",
+    vocab:[
+      {sv:"äpple",en:"apple",emoji:"🍎",hint:"EP-leh"},
+      {sv:"banan",en:"banana",emoji:"🍌",hint:"ba-NAHN"},
+      {sv:"jordgubbe",en:"strawberry",emoji:"🍓",hint:"YOORD-gub-eh"},
+      {sv:"blåbär",en:"blueberry",emoji:"🫐",hint:"BLOH-bayr"},
+      {sv:"hallon",en:"raspberry",emoji:"🍇",hint:"HALL-on"},
+      {sv:"päron",en:"pear",emoji:"🍐",hint:"PAY-ron"}
+    ],
+    phrase:{sv:"Jag älskar jordgubbar med grädde!", en:"I love strawberries with cream!"},
+    grammar:"'Älskar' = 'love'. 'Jag älskar' is stronger than 'Jag gillar' (I like).",
+    fact:{icon:"🫐", title:"Forest berries", body:"You can pick wild blueberries and lingonberries in any Swedish forest. Grandparents often go berry-picking!"}
+  },
+  { day:20, week:3, theme:"Likes & dislikes", title:"Jag gillar...",
+    vocab:[
+      {sv:"gillar",en:"like",emoji:"👍",hint:"YILL-ar"},
+      {sv:"älskar",en:"love",emoji:"❤️",hint:"EL-skar"},
+      {sv:"inte",en:"not",emoji:"🚫",hint:"IN-teh"},
+      {sv:"jätte",en:"super",emoji:"⭐",hint:"YET-teh"},
+      {sv:"lite",en:"a little",emoji:"🤏",hint:"LEE-teh"},
+      {sv:"mycket",en:"a lot",emoji:"🙌",hint:"MICK-et"}
+    ],
+    phrase:{sv:"Jag gillar inte spenat men jag älskar glass!", en:"I do not like spinach but I love ice cream!"},
+    grammar:"Put 'inte' after the verb to say not: Jag gillar inte = I do not like.",
+    fact:{icon:"🍦", title:"Ice cream summer", body:"Swedes eat the most ice cream per person in Europe in summer. Try the soft-serve from a kiosk!"}
+  },
+  { day:21, week:3, theme:"Week 3 review", title:"Order at the café",
+    vocab:[
+      {sv:"hej",en:"hi",emoji:"👋",hint:"hey"},
+      {sv:"kostar",en:"costs",emoji:"💰",hint:"KOS-tar"},
+      {sv:"krona",en:"krona (money)",emoji:"💴",hint:"KROO-na"},
+      {sv:"varsågod",en:"here you go",emoji:"🤲",hint:"VAR-sa-good"},
+      {sv:"smaklig",en:"enjoy your meal",emoji:"😋",hint:"SMAHK-lig"},
+      {sv:"meny",en:"menu",emoji:"📋",hint:"meh-NY"}
+    ],
+    phrase:{sv:"Hej! Kan jag få en kanelbulle och saft, tack?", en:"Hi! Can I have a cinnamon bun and cordial, please?"},
+    grammar:"Café flow: hej + order + tack. Then say 'tack så mycket' (thank you very much) when you get it.",
+    fact:{icon:"💴", title:"No coins?", body:"Sweden barely uses cash anymore. Most people pay with phones or cards. Bring a card!"}
+  },
+
+  // ===== WEEK 4: Play, Animals, Summer =====
+  { day:22, week:4, theme:"Pets & farm", title:"Hund, katt, häst",
+    vocab:[
+      {sv:"hund",en:"dog",emoji:"🐶",hint:"hund"},
+      {sv:"katt",en:"cat",emoji:"🐱",hint:"kat"},
+      {sv:"häst",en:"horse",emoji:"🐴",hint:"hest"},
+      {sv:"ko",en:"cow",emoji:"🐄",hint:"koo"},
+      {sv:"får",en:"sheep",emoji:"🐑",hint:"fohr"},
+      {sv:"gris",en:"pig",emoji:"🐷",hint:"grees"}
+    ],
+    phrase:{sv:"Min hund är liten och min katt är stor.", en:"My dog is small and my cat is big."},
+    grammar:"Sizes: liten = small, stor = big. Try: liten katt, stor hund!",
+    fact:{icon:"🐄", title:"Dala horse", body:"The bright red Dala horse is Sweden's symbol. They were carved from leftover wood by farmers in the 1800s."}
+  },
+  { day:23, week:4, theme:"Forest animals", title:"Älg, björn, räv",
+    vocab:[
+      {sv:"älg",en:"moose",emoji:"🫎",hint:"elj"},
+      {sv:"björn",en:"bear",emoji:"🐻",hint:"byern"},
+      {sv:"räv",en:"fox",emoji:"🦊",hint:"raiv"},
+      {sv:"ekorre",en:"squirrel",emoji:"🐿️",hint:"EH-kor-reh"},
+      {sv:"varg",en:"wolf",emoji:"🐺",hint:"varg"},
+      {sv:"fågel",en:"bird",emoji:"🐦",hint:"FOH-gel"}
+    ],
+    phrase:{sv:"En älg står i skogen. Titta!", en:"A moose stands in the forest. Look!"},
+    grammar:"'En' or 'ett' means 'a/an'. Most words use 'en'. A few use 'ett' (like ett hus, ett barn).",
+    fact:{icon:"🫎", title:"Moose are huge", body:"There are about 300,000 moose in Sweden. They are taller than a horse and can swim across lakes!"}
+  },
+  { day:24, week:4, theme:"At the beach", title:"Hav och sand",
+    vocab:[
+      {sv:"hav",en:"sea",emoji:"🌊",hint:"hahv"},
+      {sv:"sand",en:"sand",emoji:"🏖️",hint:"sand"},
+      {sv:"simma",en:"to swim",emoji:"🏊",hint:"SIM-ma"},
+      {sv:"båt",en:"boat",emoji:"⛵",hint:"boht"},
+      {sv:"sten",en:"stone",emoji:"🪨",hint:"stayn"},
+      {sv:"skal",en:"shell",emoji:"🐚",hint:"skahl"}
+    ],
+    phrase:{sv:"Jag vill simma i havet!", en:"I want to swim in the sea!"},
+    grammar:"To say 'in the', add '-et' to ett-words: hav → havet, hus → huset.",
+    fact:{icon:"🏝️", title:"Archipelago", body:"Sweden has 267,000 islands, more than any country in the world. Most are tiny rocky ones."}
+  },
+  { day:25, week:4, theme:"In the forest", title:"Skog och blommor",
+    vocab:[
+      {sv:"skog",en:"forest",emoji:"🌲",hint:"skoog"},
+      {sv:"träd",en:"tree",emoji:"🌳",hint:"trayd"},
+      {sv:"blomma",en:"flower",emoji:"🌼",hint:"BLOM-ma"},
+      {sv:"sjö",en:"lake",emoji:"🏞️",hint:"hwer"},
+      {sv:"å",en:"stream",emoji:"💦",hint:"oh"},
+      {sv:"berg",en:"mountain",emoji:"⛰️",hint:"berg"}
+    ],
+    phrase:{sv:"I skogen finns träd, blommor och bär.", en:"In the forest there are trees, flowers and berries."},
+    grammar:"'Finns' = 'there is/are'. 'Det finns en älg!' = There is a moose!",
+    fact:{icon:"🌲", title:"Allemansrätten", body:"Remember the right to roam? You can pick berries and mushrooms in any forest. Just leave it as you found it."}
+  },
+  { day:26, week:4, theme:"Sun & summer fun", title:"Sommarsol!",
+    vocab:[
+      {sv:"glada",en:"happy ones",emoji:"😊",hint:"GLAH-da"},
+      {sv:"strand",en:"beach",emoji:"🏖️",hint:"strand"},
+      {sv:"midsommar",en:"midsummer",emoji:"🌼",hint:"MID-som-mar"},
+      {sv:"krans",en:"flower crown",emoji:"👑",hint:"krans"},
+      {sv:"dansa",en:"to dance",emoji:"💃",hint:"DAN-sa"},
+      {sv:"sjunga",en:"to sing",emoji:"🎤",hint:"HWUNG-a"}
+    ],
+    phrase:{sv:"På midsommar dansar vi runt stången!", en:"At midsummer we dance around the pole!"},
+    grammar:"'På' = 'on/at' for events: på midsommar, på söndag.",
+    fact:{icon:"🌼", title:"Midsommar", body:"In late June Swedes dance around a flower-covered pole, sing 'små grodorna' (the little frogs), and eat strawberries!"}
+  },
+  { day:27, week:4, theme:"Playing", title:"Leka och springa",
+    vocab:[
+      {sv:"leka",en:"to play",emoji:"🤹",hint:"LAY-ka"},
+      {sv:"springa",en:"to run",emoji:"🏃",hint:"SPRING-a"},
+      {sv:"hoppa",en:"to jump",emoji:"🦘",hint:"HOP-pa"},
+      {sv:"gunga",en:"to swing",emoji:"🛝",hint:"GUNG-a"},
+      {sv:"klättra",en:"to climb",emoji:"🧗",hint:"KLET-tra"},
+      {sv:"boll",en:"ball",emoji:"⚽",hint:"boll"}
+    ],
+    phrase:{sv:"Vi leker med bollen och vi hoppar!", en:"We play with the ball and we jump!"},
+    grammar:"Verbs ending in -a are 'infinitive' (the to-form). When you do it, it usually becomes -ar: leka → leker.",
+    fact:{icon:"🎠", title:"Pippi Långstrump", body:"Pippi Longstocking is Sweden's most famous kid. She's super strong, has a horse, and lives alone in a colorful house!"}
+  },
+  { day:28, week:4, theme:"Week 4 review", title:"Pippi role-play",
+    vocab:[
+      {sv:"stark",en:"strong",emoji:"💪",hint:"stark"},
+      {sv:"snäll",en:"kind",emoji:"😇",hint:"snell"},
+      {sv:"rolig",en:"funny",emoji:"😄",hint:"ROO-lig"},
+      {sv:"snabb",en:"fast",emoji:"💨",hint:"snabb"},
+      {sv:"långsam",en:"slow",emoji:"🐢",hint:"LONG-sam"},
+      {sv:"trevlig",en:"nice",emoji:"😊",hint:"TREV-lig"}
+    ],
+    phrase:{sv:"Pippi är stark, snäll och rolig!", en:"Pippi is strong, kind and funny!"},
+    grammar:"Describing people: är + adjective. Mormor är snäll. Min hund är rolig.",
+    fact:{icon:"📚", title:"Astrid Lindgren", body:"The author of Pippi, Astrid Lindgren, wrote over 30 children's books. Her old house is now a museum kids love."}
+  },
+
+  // ===== WEEK 5: Reading signs, polite phrases =====
+  { day:29, week:5, theme:"Signs everywhere", title:"Ingång och utgång",
+    vocab:[
+      {sv:"ingång",en:"entrance",emoji:"➡️",hint:"IN-gong"},
+      {sv:"utgång",en:"exit",emoji:"⬅️",hint:"OOT-gong"},
+      {sv:"öppet",en:"open",emoji:"🟢",hint:"ER-pet"},
+      {sv:"stängt",en:"closed",emoji:"🔴",hint:"stengt"},
+      {sv:"dra",en:"pull",emoji:"🤜",hint:"drah"},
+      {sv:"tryck",en:"push",emoji:"👈",hint:"truck"}
+    ],
+    phrase:{sv:"Är affären öppen eller stängd?", en:"Is the shop open or closed?"},
+    grammar:"Reading signs is super useful. Most Swedish signs are short single words.",
+    fact:{icon:"🚪", title:"Doors confuse", body:"Many Swedish doors say 'dra' or 'tryck'. If you push when it says pull, you might fall in!"}
+  },
+  { day:30, week:5, theme:"Bathroom signs", title:"Toa, dam, herr",
+    vocab:[
+      {sv:"toa",en:"toilet",emoji:"🚻",hint:"TOO-ah"},
+      {sv:"toalett",en:"toilet (long)",emoji:"🚽",hint:"too-ah-LET"},
+      {sv:"dam",en:"lady",emoji:"🚺",hint:"dahm"},
+      {sv:"herr",en:"gentleman",emoji:"🚹",hint:"hair"},
+      {sv:"barn",en:"child",emoji:"🧒",hint:"barn"},
+      {sv:"vuxen",en:"adult",emoji:"🧑",hint:"VUKS-en"}
+    ],
+    phrase:{sv:"Var är toaletten, snälla?", en:"Where is the bathroom, please?"},
+    grammar:"'Var är ___?' = Where is ___? Most useful question for travelers!",
+    fact:{icon:"🚻", title:"Family toilets", body:"Many Swedish bathrooms are 'gender neutral' or family-style. Don't be surprised by anyone in there!"}
+  },
+  { day:31, week:5, theme:"Help phrases", title:"Pratar du engelska?",
+    vocab:[
+      {sv:"pratar",en:"speak",emoji:"💬",hint:"PRAH-tar"},
+      {sv:"engelska",en:"English",emoji:"🇬🇧",hint:"ENG-el-ska"},
+      {sv:"svenska",en:"Swedish",emoji:"🇸🇪",hint:"SVEN-ska"},
+      {sv:"förstår",en:"understand",emoji:"💡",hint:"fer-STOAR"},
+      {sv:"upprepa",en:"repeat",emoji:"🔁",hint:"UP-repp-a"},
+      {sv:"hjälp",en:"help",emoji:"🆘",hint:"yelp"}
+    ],
+    phrase:{sv:"Förlåt, jag pratar inte mycket svenska. Pratar du engelska?", en:"Sorry, I do not speak much Swedish. Do you speak English?"},
+    grammar:"'Förlåt' = sorry. 'Förlåt, jag förstår inte' is your safety phrase.",
+    fact:{icon:"🇬🇧", title:"English is everywhere", body:"Almost everyone in Sweden under 60 speaks great English. But they LOVE when kids try Swedish!"}
+  },
+  { day:32, week:5, theme:"Directions", title:"Höger eller vänster?",
+    vocab:[
+      {sv:"höger",en:"right",emoji:"➡️",hint:"HER-ger"},
+      {sv:"vänster",en:"left",emoji:"⬅️",hint:"VENS-ter"},
+      {sv:"rakt fram",en:"straight ahead",emoji:"⬆️",hint:"rakt frahm"},
+      {sv:"här",en:"here",emoji:"📍",hint:"hair"},
+      {sv:"där",en:"there",emoji:"👉",hint:"dair"},
+      {sv:"nära",en:"near",emoji:"🤏",hint:"NEH-ra"}
+    ],
+    phrase:{sv:"Var är glasskiosken? Rakt fram!", en:"Where is the ice cream stand? Straight ahead!"},
+    grammar:"Direction order: rakt fram, sen till höger, sen till vänster (straight, then right, then left).",
+    fact:{icon:"🧭", title:"Drive on the right", body:"Sweden drives on the right side. But until 1967 they drove on the left! They switched in one weekend."}
+  },
+  { day:33, week:5, theme:"Body parts", title:"Huvud, hand, fot",
+    vocab:[
+      {sv:"huvud",en:"head",emoji:"🧠",hint:"HOO-vud"},
+      {sv:"hand",en:"hand",emoji:"✋",hint:"hand"},
+      {sv:"fot",en:"foot",emoji:"🦶",hint:"foot"},
+      {sv:"mage",en:"belly",emoji:"🤰",hint:"MAH-geh"},
+      {sv:"öga",en:"eye",emoji:"👁️",hint:"ER-ga"},
+      {sv:"mun",en:"mouth",emoji:"👄",hint:"mun"}
+    ],
+    phrase:{sv:"Min mage gör ont. Aj!", en:"My belly hurts. Ouch!"},
+    grammar:"'Gör ont' = hurts. Min ___ gör ont = my ___ hurts.",
+    fact:{icon:"🩹", title:"Plåster", body:"A band-aid is 'plåster'. A doctor is 'läkare'. The pharmacy is 'apotek' (a green sign with a snake)."}
+  },
+  { day:34, week:5, theme:"Feelings & needs", title:"Hungrig och trött",
+    vocab:[
+      {sv:"hungrig",en:"hungry",emoji:"🍴",hint:"HUNG-rig"},
+      {sv:"törstig",en:"thirsty",emoji:"💧",hint:"TERS-tig"},
+      {sv:"trött",en:"tired",emoji:"😴",hint:"trrert"},
+      {sv:"rädd",en:"scared",emoji:"😨",hint:"redd"},
+      {sv:"arg",en:"angry",emoji:"😠",hint:"arg"},
+      {sv:"sjuk",en:"sick",emoji:"🤒",hint:"hwook"}
+    ],
+    phrase:{sv:"Jag är trött och hungrig. Får jag en macka?", en:"I am tired and hungry. May I have a sandwich?"},
+    grammar:"'Får jag ___?' = 'May I have ___?' even more polite than 'kan jag få'.",
+    fact:{icon:"🥪", title:"Macka", body:"A 'macka' is an open-faced sandwich. Slice of bread, butter, cheese, cucumber. Classic snack!"}
+  },
+  { day:35, week:5, theme:"Week 5 review", title:"Sign-reading challenge",
+    vocab:[
+      {sv:"affär",en:"shop",emoji:"🏪",hint:"af-FAIR"},
+      {sv:"buss",en:"bus",emoji:"🚌",hint:"buss"},
+      {sv:"tåg",en:"train",emoji:"🚂",hint:"tohg"},
+      {sv:"station",en:"station",emoji:"🚉",hint:"sta-SHOON"},
+      {sv:"biljett",en:"ticket",emoji:"🎫",hint:"bil-YET"},
+      {sv:"park",en:"park",emoji:"🌳",hint:"park"}
+    ],
+    phrase:{sv:"Hur kommer jag till stationen?", en:"How do I get to the station?"},
+    grammar:"'Hur kommer jag till ___?' = How do I get to ___? Super traveler phrase.",
+    fact:{icon:"🚂", title:"SJ trains", body:"Swedish trains (SJ) are fast and very on time. Kids ride free under 7, half-price up to 17!"}
+  },
+
+  // ===== WEEK 6: Conversation =====
+  { day:36, week:6, theme:"Question words", title:"Vad, var, vem, när",
+    vocab:[
+      {sv:"vad",en:"what",emoji:"❓",hint:"vahd"},
+      {sv:"var",en:"where",emoji:"📍",hint:"vahr"},
+      {sv:"vem",en:"who",emoji:"👤",hint:"vemm"},
+      {sv:"när",en:"when",emoji:"⏰",hint:"nair"},
+      {sv:"varför",en:"why",emoji:"🤔",hint:"VAHR-fer"},
+      {sv:"hur",en:"how",emoji:"❔",hint:"hoor"}
+    ],
+    phrase:{sv:"Vem är du? Vad heter din hund?", en:"Who are you? What is your dog's name?"},
+    grammar:"All Swedish question words start with V (except hur). Easy to spot!",
+    fact:{icon:"🤝", title:"Swedish hellos", body:"Swedes don't always hug. A friendly nod or short 'hej!' is plenty. Save hugs for close family!"}
+  },
+  { day:37, week:6, theme:"Time words", title:"Nu, idag, snart",
+    vocab:[
+      {sv:"nu",en:"now",emoji:"⌛",hint:"noo"},
+      {sv:"snart",en:"soon",emoji:"⏳",hint:"snart"},
+      {sv:"sen",en:"later",emoji:"➡️",hint:"sen"},
+      {sv:"alltid",en:"always",emoji:"♾️",hint:"ALL-tid"},
+      {sv:"aldrig",en:"never",emoji:"🚫",hint:"AL-drig"},
+      {sv:"ibland",en:"sometimes",emoji:"🤷",hint:"EE-bland"}
+    ],
+    phrase:{sv:"Vi äter glass nu och badar sen!", en:"We eat ice cream now and swim later!"},
+    grammar:"Time words usually go after the verb: 'Vi badar nu' or at start: 'Nu badar vi'.",
+    fact:{icon:"⏰", title:"On time", body:"Swedes love being on time. Being 5 minutes late counts as late. Mormor will set her clock by you!"}
+  },
+  { day:38, week:6, theme:"Places to go", title:"Skola och park",
+    vocab:[
+      {sv:"skola",en:"school",emoji:"🏫",hint:"SKOO-la"},
+      {sv:"park",en:"park",emoji:"🌳",hint:"park"},
+      {sv:"strand",en:"beach",emoji:"🏖️",hint:"strand"},
+      {sv:"affär",en:"shop",emoji:"🛒",hint:"af-FAIR"},
+      {sv:"lekplats",en:"playground",emoji:"🛝",hint:"LAYK-plats"},
+      {sv:"bibliotek",en:"library",emoji:"📚",hint:"bib-li-oh-TAYK"}
+    ],
+    phrase:{sv:"Ska vi gå till lekplatsen?", en:"Shall we go to the playground?"},
+    grammar:"'Ska vi ___?' = 'Shall we ___?' Great for suggesting fun things.",
+    fact:{icon:"🛝", title:"Lekplats", body:"Swedish playgrounds are amazing with wooden castles, zip lines, and big slides. Free everywhere!"}
+  },
+  { day:39, week:6, theme:"Action verbs", title:"Går, springer, äter",
+    vocab:[
+      {sv:"går",en:"walks/goes",emoji:"🚶",hint:"goar"},
+      {sv:"springer",en:"runs",emoji:"🏃",hint:"SPRING-er"},
+      {sv:"äter",en:"eats",emoji:"🍽️",hint:"EH-ter"},
+      {sv:"dricker",en:"drinks",emoji:"🥤",hint:"DRICK-er"},
+      {sv:"sover",en:"sleeps",emoji:"😴",hint:"SOH-ver"},
+      {sv:"läser",en:"reads",emoji:"📖",hint:"LEH-ser"}
+    ],
+    phrase:{sv:"Jag springer fort och äter en bulle!", en:"I run fast and eat a bun!"},
+    grammar:"Present tense usually ends in -er or -ar: springer, äter, leker, gillar.",
+    fact:{icon:"🏃", title:"Outdoor kids", body:"Swedish kids play outside in any weather, even snow. 'There's no bad weather, only bad clothes!'"}
+  },
+  { day:40, week:6, theme:"Build sentences", title:"Mini sentences",
+    vocab:[
+      {sv:"med",en:"with",emoji:"🤝",hint:"mehd"},
+      {sv:"till",en:"to",emoji:"➡️",hint:"till"},
+      {sv:"från",en:"from",emoji:"⬅️",hint:"frohn"},
+      {sv:"i",en:"in",emoji:"📦",hint:"ee"},
+      {sv:"på",en:"on/at",emoji:"⬆️",hint:"poh"},
+      {sv:"och",en:"and",emoji:"➕",hint:"ock"}
+    ],
+    phrase:{sv:"Jag går till parken med min syster.", en:"I go to the park with my sister."},
+    grammar:"Building blocks: subject + verb + place + with whom. 'Jag + går + till parken + med min syster.'",
+    fact:{icon:"🚲", title:"Bike country", body:"Many Swedes bike everywhere, including to work in snow! Stockholm has bike paths along the water."}
+  },
+  { day:41, week:6, theme:"Talk about me", title:"My life",
+    vocab:[
+      {sv:"bor",en:"live",emoji:"🏠",hint:"boor"},
+      {sv:"kommer",en:"come",emoji:"🛬",hint:"KOM-mer"},
+      {sv:"Amerika",en:"America",emoji:"🇺🇸",hint:"a-meh-REE-ka"},
+      {sv:"år gammal",en:"years old",emoji:"🎂",hint:"oar GAM-mal"},
+      {sv:"har",en:"have",emoji:"🤲",hint:"hahr"},
+      {sv:"två systrar",en:"two sisters",emoji:"👭",hint:"tvoh SIS-trar"}
+    ],
+    phrase:{sv:"Jag heter Elisabeth. Jag är tio år gammal. Jag bor i Amerika.", en:"My name is Elisabeth. I am ten years old. I live in America."},
+    grammar:"Big sentence combo: name + age + where you live. This is your introduction!",
+    fact:{icon:"🇺🇸", title:"Swedish-Americans", body:"Over 4 million Americans have Swedish roots! Many came in the 1800s. Maybe yours did too!"}
+  },
+  { day:42, week:6, theme:"Week 6 review", title:"2-min role-play",
+    vocab:[
+      {sv:"träffa",en:"to meet",emoji:"🤝",hint:"TREF-fa"},
+      {sv:"glad att",en:"glad to",emoji:"😊",hint:"glahd att"},
+      {sv:"berätta",en:"tell",emoji:"💬",hint:"beh-RET-ta"},
+      {sv:"om",en:"about",emoji:"💭",hint:"om"},
+      {sv:"själv",en:"yourself",emoji:"🙋",hint:"hwelv"},
+      {sv:"farväl",en:"farewell",emoji:"👋",hint:"FAR-vel"}
+    ],
+    phrase:{sv:"Trevligt att träffa dig! Berätta om dig själv.", en:"Nice to meet you! Tell me about yourself."},
+    grammar:"Role-play: Hej! Trevligt att träffa dig! Jag heter ___. Jag är ___ år. Jag bor i ___.",
+    fact:{icon:"🎭", title:"Practice tip", body:"Practice your role-play in front of a mirror. Use big arm gestures like Pippi for confidence!"}
+  },
+
+  // ===== WEEK 7: Review & Dress rehearsal =====
+  { day:43, week:7, theme:"Big review: Greetings", title:"Hello mastery",
+    vocab:[
+      {sv:"god dag",en:"good day",emoji:"☀️",hint:"good dahg"},
+      {sv:"god kväll",en:"good evening",emoji:"🌆",hint:"good kvell"},
+      {sv:"hej hej",en:"hi hi (casual)",emoji:"👋",hint:"hey hey"},
+      {sv:"tjena",en:"hey (slang)",emoji:"😎",hint:"SHEH-na"},
+      {sv:"tack så mycket",en:"thanks a lot",emoji:"🙏",hint:"tack soh MICK-et"},
+      {sv:"ingen orsak",en:"no problem",emoji:"😊",hint:"ING-en OR-sak"}
+    ],
+    phrase:{sv:"God dag! Trevligt att träffas. Hur står det till?", en:"Good day! Nice to meet you. How is it going?"},
+    grammar:"Different hellos for different times: hej (anytime), god morgon (morning), god kväll (evening).",
+    fact:{icon:"🤝", title:"Handshakes", body:"In Sweden a handshake with eye contact is respectful for first meetings. Kids can just say hej and smile!"}
+  },
+  { day:44, week:7, theme:"Big review: Numbers & weather", title:"Count and forecast",
+    vocab:[
+      {sv:"elva",en:"eleven",emoji:"🔢",hint:"EL-va"},
+      {sv:"tolv",en:"twelve",emoji:"🔢",hint:"tolv"},
+      {sv:"tjugo",en:"twenty",emoji:"🔢",hint:"HWOO-goo"},
+      {sv:"hundra",en:"hundred",emoji:"💯",hint:"HUND-ra"},
+      {sv:"molnigt",en:"cloudy",emoji:"☁️",hint:"MOLN-igt"},
+      {sv:"varmt",en:"it is warm",emoji:"🥵",hint:"varmt"}
+    ],
+    phrase:{sv:"Idag är det tjugo grader och solen skiner!", en:"Today it is twenty degrees and the sun is shining!"},
+    grammar:"Sweden uses Celsius. 20°C is t-shirt warm. 0°C is freezing. 30°C is beach hot.",
+    fact:{icon:"🌡️", title:"Sweden in July", body:"Summer averages 65-75°F (18-24°C). Bring a sweater for evenings, the wind can be cool!"}
+  },
+  { day:45, week:7, theme:"Big review: Food & fika", title:"Café champion",
+    vocab:[
+      {sv:"frukost",en:"breakfast",emoji:"🥐",hint:"FROO-kost"},
+      {sv:"lunch",en:"lunch",emoji:"🥗",hint:"lunch"},
+      {sv:"middag",en:"dinner",emoji:"🍲",hint:"MID-dag"},
+      {sv:"mellanmål",en:"snack",emoji:"🍎",hint:"MEL-lan-mohl"},
+      {sv:"sallad",en:"salad",emoji:"🥗",hint:"SAL-lad"},
+      {sv:"sås",en:"sauce",emoji:"🥣",hint:"sohs"}
+    ],
+    phrase:{sv:"Till frukost vill jag ha en kanelbulle och choklad.", en:"For breakfast I want a cinnamon bun and chocolate."},
+    grammar:"'Till frukost' = for breakfast. Similar: till lunch, till middag.",
+    fact:{icon:"🥞", title:"Swedish pancakes", body:"'Pannkakor' are thin like crêpes and served with jam and whipped cream. Often for dinner on Thursdays!"}
+  },
+  { day:46, week:7, theme:"Big review: Nature & animals", title:"Forest expert",
+    vocab:[
+      {sv:"natur",en:"nature",emoji:"🌿",hint:"na-TOOR"},
+      {sv:"djur",en:"animal",emoji:"🐾",hint:"yoor"},
+      {sv:"vatten",en:"water",emoji:"💧",hint:"VAT-ten"},
+      {sv:"himmel",en:"sky",emoji:"🌌",hint:"HIM-mel"},
+      {sv:"moln",en:"cloud",emoji:"☁️",hint:"moln"},
+      {sv:"regnbåge",en:"rainbow",emoji:"🌈",hint:"REGN-boh-geh"}
+    ],
+    phrase:{sv:"I skogen finns en älg, en räv och små blåbär.", en:"In the forest there is a moose, a fox and small blueberries."},
+    grammar:"Counting animals: en älg, två älgar (add -ar). en hund, två hundar.",
+    fact:{icon:"🦌", title:"Reindeer", body:"In northern Sweden you can meet reindeer (ren) herded by the Sami people. They are smaller than moose and very gentle!"}
+  },
+  { day:47, week:7, theme:"Big review: Signs & politeness", title:"Polite explorer",
+    vocab:[
+      {sv:"ursäkta",en:"excuse me",emoji:"🙋",hint:"oor-SHEK-ta"},
+      {sv:"förlåt",en:"sorry",emoji:"🙏",hint:"fer-LOAT"},
+      {sv:"välsignelse",en:"bless you",emoji:"🤧",hint:"vel-SIG-nel-seh"},
+      {sv:"prosit",en:"bless you (sneeze)",emoji:"🤧",hint:"PROH-sit"},
+      {sv:"varsågod",en:"here you go",emoji:"🤲",hint:"VAR-sa-good"},
+      {sv:"vi ses",en:"see you",emoji:"👋",hint:"vee sehs"}
+    ],
+    phrase:{sv:"Ursäkta, var är toaletten? Tack så mycket!", en:"Excuse me, where is the bathroom? Thanks a lot!"},
+    grammar:"Politeness combo: ursäkta + question + tack. Works everywhere in Sweden.",
+    fact:{icon:"🤧", title:"Prosit!", body:"When someone sneezes Swedes say 'prosit' which is old Latin for 'may it be good for you'."}
+  },
+  { day:48, week:7, theme:"Travel day vocab", title:"Flying to Sverige",
+    vocab:[
+      {sv:"flygplats",en:"airport",emoji:"✈️",hint:"FLYG-plats"},
+      {sv:"pass",en:"passport",emoji:"📘",hint:"pass"},
+      {sv:"väska",en:"bag",emoji:"🧳",hint:"VES-ka"},
+      {sv:"biljett",en:"ticket",emoji:"🎫",hint:"bil-YET"},
+      {sv:"resa",en:"trip",emoji:"🗺️",hint:"REH-sa"},
+      {sv:"välkommen till Sverige",en:"welcome to Sweden",emoji:"🇸🇪",hint:"VEL-kommen till SVAY-ree-geh"}
+    ],
+    phrase:{sv:"Vi reser till Sverige! Min väska är klar.", en:"We are traveling to Sweden! My bag is ready."},
+    grammar:"'Vi reser' = we travel. 'Till Sverige' = to Sweden. The country is Sverige!",
+    fact:{icon:"✈️", title:"Arlanda", body:"Stockholm's main airport is Arlanda. There's a fast train called Arlanda Express that gets to the city in 20 minutes."}
+  },
+  { day:49, week:7, theme:"Final celebration", title:"Du klarade det! 🎉",
+    vocab:[
+      {sv:"grattis",en:"congrats",emoji:"🎉",hint:"GRAT-tis"},
+      {sv:"duktig",en:"clever",emoji:"⭐",hint:"DUK-tig"},
+      {sv:"jättebra",en:"super good",emoji:"🌟",hint:"YET-teh-brah"},
+      {sv:"lycka till",en:"good luck",emoji:"🍀",hint:"LICK-a till"},
+      {sv:"ha det bra",en:"have a good one",emoji:"😄",hint:"hah deh brah"},
+      {sv:"vi ses i Sverige",en:"see you in Sweden",emoji:"🇸🇪",hint:"vee sehs ee SVAY-ree-geh"}
+    ],
+    phrase:{sv:"Grattis! Du är jätteduktig! Vi ses i Sverige!", en:"Congrats! You are super clever! See you in Sweden!"},
+    grammar:"You did 49 days. You can already greet, count, order food, name animals, ask for help, read signs, and tell about yourself!",
+    fact:{icon:"🏆", title:"You're ready!", body:"Swedish relatives will be SO impressed. Even a few words will make them smile big. Lycka till!"}
+  }
+];
+
+/* ============== APP STATE ============== */
+
+const STORAGE_KEY = "algis_bo_swedish_v1";
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (s && s.profiles) return s;
+  } catch(e) {}
+  return {
+    profiles: PROFILES_DEFAULT.map(p => ({
+      ...p,
+      stars: 0,
+      streak: 0,
+      lastDay: null,
+      completed: {}, // day -> {stars: 0-3, completed: true}
+      leitner: {},   // sv word -> {box: 1-5, due: timestamp}
+      lastVisit: null
+    })),
+    activeProfileId: null,
+    voice: { rate: 0.85, pitch: 1.0 }
+  };
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+let state = loadState();
+function activeProfile() { return state.profiles.find(p => p.id === state.activeProfileId); }
+
+/* ============== AUDIO (Swedish voice) ============== */
+let voices = [];
+function loadVoices() { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "sv-SE";
+    const sv = voices.find(v => /sv|swedish/i.test(v.lang + v.name));
+    if (sv) u.voice = sv;
+    u.rate = state.voice.rate;
+    u.pitch = state.voice.pitch;
+    speechSynthesis.speak(u);
+  } catch(e) { console.warn(e); }
+}
+
+/* ============== LEITNER (spaced repetition) ============== */
+const BOX_DELAYS = [0, 1, 3, 7, 14, 30]; // days
+function reviewWord(word, correct) {
+  const p = activeProfile();
+  if (!p.leitner[word]) p.leitner[word] = { box: 1, due: Date.now() };
+  const item = p.leitner[word];
+  if (correct) item.box = Math.min(5, item.box + 1);
+  else item.box = 1;
+  item.due = Date.now() + BOX_DELAYS[item.box] * 86400000;
+  saveState();
+}
+function dueWords(limit = 6) {
+  const p = activeProfile();
+  const all = Object.entries(p.leitner)
+    .filter(([w, v]) => v.due <= Date.now())
+    .sort((a, b) => a[1].due - b[1].due);
+  return all.slice(0, limit).map(e => e[0]);
+}
+function seenWordCount() {
+  const p = activeProfile();
+  return Object.keys(p.leitner).length;
+}
+
+/* ============== ROUTER ============== */
+const $app = document.getElementById("app");
+function render(view, data) {
+  $app.innerHTML = "";
+  views[view](data || {});
+  window.scrollTo(0, 0);
+}
+
+/* ============== VIEW HELPERS ============== */
+function topbar(showStats=true) {
+  const p = activeProfile();
+  if (!p) return "";
+  const total = Object.values(p.completed).reduce((a, c) => a + (c.stars || 0), 0);
+  const done = Object.values(p.completed).filter(c => c.completed).length;
+  return `
+    <div class="topbar">
+      <button class="who" onclick="goHome()">
+        <div class="avatar">${p.face}</div>
+        <div>${p.name}</div>
+      </button>
+      <div class="stats">
+        <div class="chip">⭐ ${total}</div>
+        <div class="chip blue">📅 ${done}/49</div>
+      </div>
+    </div>
+  `;
+}
+function goHome() { state.activeProfileId = null; saveState(); render("home"); }
+
+function confetti() {
+  const colors = ["#FECC00","#0058A3","#ff7ab6","#4ec27a","#8a5cff","#ff5d4e"];
+  const wrap = document.createElement("div");
+  wrap.className = "confetti";
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("span");
+    s.style.left = Math.random()*100 + "vw";
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random()*0.6) + "s";
+    s.style.animationDuration = (1.8 + Math.random()*1.6) + "s";
+    s.style.transform = `rotate(${Math.random()*360}deg)`;
+    wrap.appendChild(s);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(() => wrap.remove(), 3500);
+}
+
+function overlay(html) {
+  const o = document.createElement("div");
+  o.className = "overlay";
+  o.innerHTML = `<div class="panel">${html}</div>`;
+  o.addEventListener("click", e => { if (e.target === o) o.remove(); });
+  document.body.appendChild(o);
+  return o;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ============== VIEWS ============== */
+const views = {};
+
+views.home = function() {
+  $app.innerHTML = `
+    <div class="card hero">
+      <div class="mascots"><svg viewBox="0 0 400 200" style="width:100%; max-width: 220px;"><use href="#dyad"/></svg></div>
+      <div>
+        <h1>Älgis & Bo's Swedish Adventure</h1>
+        <p>Hej! I'm Älgis the moose and this is Bo the Viking kid. Pick your hero and let's learn Swedish for the Sweden trip!</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Who's playing today?</h2>
+      <div class="profiles">
+        ${state.profiles.map(p => {
+          const stars = Object.values(p.completed).reduce((a, c) => a + (c.stars || 0), 0);
+          const done = Object.values(p.completed).filter(c => c.completed).length;
+          return `
+            <div class="profile">
+              <div onclick="pickProfile('${p.id}')" style="cursor:pointer">
+                <div class="face">${p.face}</div>
+                <h3>${p.name}</h3>
+                <div class="tag">Age ${p.age} · ${p.level}</div>
+                <div class="stars">${"⭐".repeat(Math.min(5, Math.ceil(stars/10)))}${"☆".repeat(5 - Math.min(5, Math.ceil(stars/10)))}</div>
+                <div class="tag" style="margin-top:6px">${done} of 49 days done</div>
+              </div>
+              <button class="btn ghost small" style="margin-top:10px; font-size:11px; padding: 4px 10px" onclick="event.stopPropagation(); resetProfile('${p.id}')">↺ Reset ${p.name}</button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Learn together as a family!</h3>
+      <p>Each kid has her own progress, stars, and word bank. The youngest gets easier quizzes, the oldest gets longer sentences. Älgis the moose and Bo the Viking will cheer you all on!</p>
+      <div style="display:flex; gap:10px; margin-top: 8px; flex-wrap:wrap;">
+        <button class="btn yellow" onclick="render('about')">📖 How it works</button>
+        <button class="btn purple" onclick="render('parent')">👨‍👩‍👧 Parent tips</button>
+        <button class="btn pink" onclick="render('family')">👯‍♀️ Family Mode</button>
+      </div>
+    </div>
+    <p class="foot">Made with ❤️ for Elisabeth, Isabelle och Victoria · Vi ses i Sverige!</p>
+  `;
+};
+
+function pickProfile(id) {
+  state.activeProfileId = id;
+  const p = activeProfile();
+  p.lastVisit = Date.now();
+  saveState();
+  render("map");
+}
+
+function resetProfile(id) {
+  const p = state.profiles.find(x => x.id === id);
+  if (!p) return;
+  const o = overlay(`
+    <h2>Reset ${p.name}?</h2>
+    <p>This wipes all stars, completed days, and word memory for <b>${p.name}</b>. The other girls keep their progress.</p>
+    <p style="color:var(--ink-soft); font-size: 13px">Only do this if she wants to start over.</p>
+    <button class="btn red" id="confres">Yes, reset</button>
+    <button class="btn ghost" id="cancres">Cancel</button>
+  `);
+  o.querySelector("#confres").addEventListener("click", () => {
+    p.stars = 0; p.streak = 0; p.lastDay = null;
+    p.completed = {}; p.leitner = {};
+    saveState();
+    o.remove();
+    render("home");
+  });
+  o.querySelector("#cancres").addEventListener("click", () => o.remove());
+}
+
+views.about = function() {
+  $app.innerHTML = `
+    ${topbar(false)}
+    <div class="card">
+      <h2>📖 How it works</h2>
+      <p><b>Each day takes 30 to 60 minutes.</b> You don't have to do it all at once. Take breaks, play, come back!</p>
+      <h3>A day has 5 parts</h3>
+      <ol>
+        <li><b>Warm-up:</b> review words from past days (Älgis style spaced practice)</li>
+        <li><b>New vocab:</b> meet 6 new Swedish words with pictures and sound</li>
+        <li><b>Grammar nugget:</b> one short trick or pattern</li>
+        <li><b>Game:</b> matching, hunting, memory, or sentence building</li>
+        <li><b>Quiz + star:</b> 5 questions, earn up to 3 stars</li>
+      </ol>
+      <h3>Free play</h3>
+      <p>The <b>Word Zoo</b>, <b>Fika Shop</b>, and <b>Viking Word Hunt</b> are always open. Tap any animal, food, or word to hear it and learn more!</p>
+      <button class="btn" onclick="render('home')">Back home</button>
+    </div>
+  `;
+};
+
+views.parent = function() {
+  $app.innerHTML = `
+    ${topbar(false)}
+    <div class="card">
+      <h2>👨‍👩‍👧 Parent tips</h2>
+      <p>The course is built for kids ages 6 to 10. Three things help most:</p>
+      <ul>
+        <li><b>Sit beside them on day 1.</b> Make sure browser sound works (you'll hear Swedish).</li>
+        <li><b>Don't push past the daily lesson.</b> Free play is dessert, not homework.</li>
+        <li><b>Use words at meals.</b> Ask "Vad vill du dricka?" at breakfast. Mix Swedish into your day.</li>
+      </ul>
+      <h3>Voice not working?</h3>
+      <p>On Mac and iPad, Safari and Chrome have Swedish built in. If you hear nothing, open System Settings → Accessibility → Spoken Content → System voice, and add a Swedish voice. Then refresh.</p>
+      <h3>Progress saves automatically</h3>
+      <p>All progress is stored in this browser. To move to another device, the kids start fresh (which can be fun too!).</p>
+      <button class="btn" onclick="render('home')">Back home</button>
+    </div>
+  `;
+};
+
+views.map = function() {
+  const p = activeProfile();
+  // figure out current day
+  let current = 1;
+  for (let d = 1; d <= 49; d++) {
+    if (!p.completed[d] || !p.completed[d].completed) { current = d; break; }
+    if (d === 49) current = 49;
+  }
+  const cells = (week) => DAYS.filter(d => d.week === week).map(d => {
+    const status = p.completed[d.day];
+    const isToday = d.day === current;
+    const isLocked = d.day > current;
+    const stars = status?.stars || 0;
+    const cls = status?.completed ? "done" : (isToday ? "today" : (isLocked ? "locked" : ""));
+    return `<div class="daycell ${cls}" onclick="${isLocked ? "wiggle(event)" : `openDay(${d.day})`}">
+      ${d.day}
+      ${stars > 0 ? `<div class="star">${"⭐".repeat(stars)}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  $app.innerHTML = `
+    ${topbar()}
+    <div class="card">
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#algis"/></svg></div>
+        <div class="bubble"><b>Hej ${p.name}!</b> ${current === 49 && p.completed[49]?.completed ? "Du är klar! Try free play!" : `Today is <b>Day ${current}</b>. Let's go!`}</div>
+      </div>
+      <button class="btn big yellow" style="width:100%; margin-top: 12px" onclick="openDay(${current})">🚀 Start Day ${current}</button>
+    </div>
+
+    <div class="card">
+      <h2>📅 Your 7-week journey</h2>
+      ${[1,2,3,4,5,6,7].map(w => `
+        <div class="weeklabel">Week ${w} · ${weekTitle(w)}</div>
+        <div class="weekgrid">${cells(w)}</div>
+      `).join("")}
+      <div class="legend">
+        <span><i style="background:var(--green)"></i> Done</span>
+        <span><i style="background:var(--yellow)"></i> Today</span>
+        <span><i style="background:#eef2f7"></i> Coming up</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎮 Free play (always open)</h2>
+      <div class="freegrid">
+        <div class="freecard" onclick="render('zoo')">
+          <div class="big">🦊</div><h3>Swedish Word Zoo</h3>
+          <p>Tap any animal to hear its Swedish name.</p>
+        </div>
+        <div class="freecard" onclick="render('fikashop')">
+          <div class="big">🥮</div><h3>Fika Shop</h3>
+          <p>Pretend to order treats from Bo the Viking!</p>
+        </div>
+        <div class="freecard" onclick="render('vikinghunt')">
+          <div class="big">⚔️</div><h3>Viking Word Hunt</h3>
+          <p>Catch words flying past the Viking ship.</p>
+        </div>
+        <div class="freecard" onclick="render('flashreview')">
+          <div class="big">🔁</div><h3>Word Review</h3>
+          <p>Practice the ${seenWordCount()} words you've learned.</p>
+        </div>
+      </div>
+    </div>
+  `;
+};
+
+function weekTitle(w) {
+  return ["", "Hello & Family", "Numbers, Colors, Weather", "Food & Fika", "Play, Animals, Summer", "Signs & Help phrases", "Real Conversations", "Final dress rehearsal"][w];
+}
+
+function wiggle(e) {
+  const el = e.currentTarget;
+  el.style.animation = "shake .3s ease";
+  setTimeout(() => el.style.animation = "", 350);
+}
+
+function openDay(num) {
+  const day = DAYS.find(d => d.day === num);
+  if (!day) return;
+  render("day", { day, step: 0 });
+}
+
+/* =========== DAY VIEW with steps =========== */
+
+views.day = function({ day, step }) {
+  const p = activeProfile();
+  const steps = ["warmup", "vocab", "grammar", "game", "fact", "quiz", "done"];
+  const stepName = steps[step] || "warmup";
+  const subnavHtml = steps.slice(0, 6).map((s, i) => {
+    const labels = ["Warm-up", "Vocab", "Grammar", "Game", "Fact", "Quiz"];
+    const icons = ["🔁","📚","💡","🎮","🇸🇪","✨"];
+    const active = i === step ? "active" : (i < step ? "done" : "");
+    return `<button class="${active}" onclick="render('day',{day: DAYS[${day.day-1}], step:${i}})">${icons[i]} ${labels[i]}</button>`;
+  }).join("");
+
+  let body = "";
+  if (stepName === "warmup") body = renderWarmup(day);
+  else if (stepName === "vocab") body = renderVocab(day);
+  else if (stepName === "grammar") body = renderGrammar(day);
+  else if (stepName === "game") body = renderGame(day);
+  else if (stepName === "fact") body = renderFact(day);
+  else if (stepName === "quiz") body = renderQuiz(day);
+  else if (stepName === "done") body = renderDone(day);
+
+  $app.innerHTML = `
+    ${topbar()}
+    <div class="card">
+      <div class="lessonhead">
+        <div class="num">${day.day}</div>
+        <div>
+          <h2>Day ${day.day} · ${day.title}</h2>
+          <p style="margin:0;color:var(--ink-soft)"><b>Theme:</b> ${day.theme} · Week ${day.week}</p>
+        </div>
+      </div>
+      <div class="subnav">${subnavHtml}</div>
+      <div id="step">${body}</div>
+    </div>
+    <button class="btn ghost small" onclick="render('map')">← Back to map</button>
+  `;
+  bindStep(day, stepName);
+};
+
+function renderWarmup(day) {
+  const due = dueWords(5);
+  if (due.length === 0) {
+    return `
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#algis"/></svg></div>
+        <div class="bubble">No words to review yet! Let's go learn some new ones. 📚</div>
+      </div>
+      <button class="btn green big" style="margin-top:10px" onclick="render('day',{day: DAYS[${day.day-1}], step:1})">Start vocab →</button>
+    `;
+  }
+  return `
+    <h3>🔁 Warm-up review</h3>
+    <p>Älgis says: let's remember some words you've seen before!</p>
+    <div id="warmup-card"></div>
+  `;
+}
+
+function bindStep(day, stepName) {
+  if (stepName === "warmup") {
+    const due = dueWords(5);
+    if (due.length === 0) return;
+    let i = 0;
+    function showCard() {
+      const w = due[i];
+      const wordObj = findWord(w);
+      if (!wordObj) { next(true); return; }
+      document.getElementById("warmup-card").innerHTML = `
+        <div class="flash" onclick="speak('${wordObj.sv.replace(/'/g,"\\'")}')">
+          <div class="emoji">${wordObj.emoji}</div>
+          <div class="sv">${wordObj.sv}</div>
+          <div class="ipa">say: ${wordObj.hint}</div>
+          <div class="en" id="en-${i}" style="opacity:0.3">tap to reveal</div>
+        </div>
+        <div class="flashrow">
+          <button class="btn small" onclick="speak('${wordObj.sv.replace(/'/g,"\\'")}')">🔊 Hear it</button>
+          <button class="btn small yellow" onclick="document.getElementById('en-${i}').style.opacity=1; document.getElementById('en-${i}').textContent='${wordObj.en}'">👀 Reveal</button>
+        </div>
+        <div class="flashrow" style="margin-top:14px">
+          <button class="btn red" onclick="warmAnswer('${wordObj.sv.replace(/'/g,"\\'")}', false, ${i})">😢 Didn't know</button>
+          <button class="btn green" onclick="warmAnswer('${wordObj.sv.replace(/'/g,"\\'")}', true, ${i})">😄 I knew it!</button>
+        </div>
+        <p style="text-align:center; color: var(--ink-soft); margin-top:8px">Card ${i+1} of ${due.length}</p>
+      `;
+      speak(wordObj.sv);
+    }
+    window.warmAnswer = function(sv, ok, idx) {
+      reviewWord(sv, ok);
+      i++;
+      if (i < due.length) showCard();
+      else next(true);
+    };
+    function next(ok) {
+      document.getElementById("warmup-card").innerHTML = `
+        <div class="bubblewrap">
+          <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#bo"/></svg></div>
+          <div class="bubble">Bra jobbat! Now let's learn new words!</div>
+        </div>
+        <button class="btn green big" style="margin-top:10px" onclick="render('day',{day: DAYS[${day.day-1}], step:1})">New vocab →</button>
+      `;
+    }
+    showCard();
+  }
+}
+
+function findWord(sv) {
+  for (const d of DAYS) {
+    const w = d.vocab.find(v => v.sv === sv);
+    if (w) return w;
+  }
+  return null;
+}
+
+function renderVocab(day) {
+  return `
+    <h3>📚 New words today</h3>
+    <p>Tap any word to hear Älgis say it! Then read it out loud yourself.</p>
+    <div class="vocabgrid">
+      ${day.vocab.map(v => `
+        <div class="vocabcard" onclick="speak('${v.sv.replace(/'/g,"\\'")}'); seeWord('${v.sv.replace(/'/g,"\\'")}')">
+          <div class="emoji">${v.emoji}</div>
+          <div class="sv">${v.sv}</div>
+          <div class="en">${v.en}</div>
+          <div style="font-size:11px;color:var(--ink-soft);font-style:italic">${v.hint}</div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="card" style="background:var(--cream); margin-top: 16px; padding: 14px;">
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#bo"/></svg></div>
+        <div class="bubble"><b>Try the phrase:</b><br><span style="font-size:20px;font-weight:800;color:var(--blue)">${day.phrase.sv}</span><br><span style="color:var(--ink-soft)">"${day.phrase.en}"</span></div>
+      </div>
+      <button class="btn yellow small" onclick="speak('${day.phrase.sv.replace(/'/g,"\\'")}')">🔊 Hear phrase</button>
+    </div>
+    <button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:2})">Next: Grammar →</button>
+  `;
+}
+function seeWord(sv) {
+  const p = activeProfile();
+  if (!p.leitner[sv]) p.leitner[sv] = { box: 1, due: Date.now() + 86400000 };
+  saveState();
+}
+
+function renderGrammar(day) {
+  return `
+    <h3>💡 Grammar nugget</h3>
+    <div class="bubblewrap">
+      <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#algis"/></svg></div>
+      <div class="bubble" style="font-size:17px">${day.grammar}</div>
+    </div>
+    <div class="card" style="background:var(--yellow-soft); margin-top:14px;">
+      <h3 style="color:var(--ink)">Try saying:</h3>
+      <p style="font-size:22px; font-weight:900; color:var(--blue); margin: 6px 0">${day.phrase.sv}</p>
+      <p style="color:var(--ink-soft); margin: 0">${day.phrase.en}</p>
+      <button class="btn yellow small" style="margin-top:8px" onclick="speak('${day.phrase.sv.replace(/'/g,"\\'")}')">🔊 Hear it</button>
+    </div>
+    <button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:3})">Next: Game time! →</button>
+  `;
+}
+
+function renderGame(day) {
+  // pick game type by day
+  const t = day.day % 4;
+  const types = ["match", "memory", "hunt", "build"];
+  const type = types[t];
+  return `<div class="gamebox" id="gamebox"></div>`;
+}
+
+// after render, init the game
+const _renderGameOrig = renderGame;
+function bindGame(day) {
+  const t = day.day % 4;
+  const types = ["match", "memory", "hunt", "build"];
+  const type = types[t];
+  if (type === "match") initMatch(day);
+  else if (type === "memory") initMemory(day);
+  else if (type === "hunt") initHunt(day);
+  else if (type === "build") initBuild(day);
+}
+
+/* enhance bindStep to also init games and quiz */
+const _bindStepOrig = bindStep;
+function bindStepAll(day, stepName) {
+  _bindStepOrig(day, stepName);
+  if (stepName === "game") bindGame(day);
+  if (stepName === "quiz") bindQuiz(day);
+  if (stepName === "fact") {
+    // nothing
+  }
+}
+bindStep = bindStepAll;
+
+/* ===== Match game ===== */
+function initMatch(day) {
+  const box = document.getElementById("gamebox");
+  const pairs = shuffle(day.vocab).slice(0, 5);
+  const svTiles = shuffle(pairs.map(p => ({ key: p.sv, label: p.sv, lang: "sv" })));
+  const enTiles = shuffle(pairs.map(p => ({ key: p.sv, label: p.en, lang: "en" })));
+  box.innerHTML = `
+    <h3>🎮 Match the words!</h3>
+    <p>Tap a Swedish word, then tap its English meaning.</p>
+    <div class="matchgrid" id="msv">
+      ${svTiles.map(t => `<button class="matchtile" data-key="${t.key}" data-lang="sv">${t.label}</button>`).join("")}
+    </div>
+    <div class="matchgrid" id="men" style="margin-top:10px">
+      ${enTiles.map(t => `<button class="matchtile en" data-key="${t.key}" data-lang="en">${t.label}</button>`).join("")}
+    </div>
+    <p id="matchmsg" style="text-align:center; font-weight:800; margin-top:10px"></p>
+  `;
+  let picked = null;
+  let matched = 0;
+  box.querySelectorAll(".matchtile").forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.classList.contains("matched")) return;
+      if (b.dataset.lang === "sv") speak(b.textContent.trim());
+      if (!picked) { picked = b; b.classList.add("picked"); return; }
+      if (picked === b) { b.classList.remove("picked"); picked = null; return; }
+      if (picked.dataset.lang === b.dataset.lang) {
+        picked.classList.remove("picked");
+        picked = b; b.classList.add("picked"); return;
+      }
+      if (picked.dataset.key === b.dataset.key) {
+        picked.classList.remove("picked");
+        picked.classList.add("matched");
+        b.classList.add("matched");
+        reviewWord(picked.dataset.key, true);
+        matched++;
+        document.getElementById("matchmsg").innerHTML = `🎉 Match! ${matched}/${pairs.length}`;
+        picked = null;
+        if (matched === pairs.length) {
+          confetti();
+          setTimeout(() => {
+            box.innerHTML += `<button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:4})">Next: Sweden fact →</button>`;
+          }, 400);
+        }
+      } else {
+        const a = picked, c = b;
+        a.classList.add("wrong"); c.classList.add("wrong");
+        reviewWord(picked.dataset.key, false);
+        setTimeout(() => { a.classList.remove("wrong","picked"); c.classList.remove("wrong"); }, 600);
+        picked = null;
+      }
+    });
+  });
+}
+
+/* ===== Memory game ===== */
+function initMemory(day) {
+  const box = document.getElementById("gamebox");
+  const pairs = shuffle(day.vocab).slice(0, 4);
+  const cards = shuffle([
+    ...pairs.map(p => ({ key: p.sv, side: "sv", label: p.sv })),
+    ...pairs.map(p => ({ key: p.sv, side: "emoji", label: p.emoji }))
+  ]);
+  box.innerHTML = `
+    <h3>🧠 Memory pairs!</h3>
+    <p>Find the picture and the Swedish word that go together.</p>
+    <div class="memgrid">
+      ${cards.map((c, i) => `<div class="memcard" data-i="${i}" data-key="${c.key}" data-label="${c.label.replace(/"/g,'&quot;')}">?</div>`).join("")}
+    </div>
+    <p id="memmsg" style="text-align:center; font-weight:800; margin-top:10px"></p>
+  `;
+  let flipped = [];
+  let matched = 0;
+  box.querySelectorAll(".memcard").forEach(c => {
+    c.addEventListener("click", () => {
+      if (c.classList.contains("matched") || c.classList.contains("flipped")) return;
+      c.classList.add("flipped");
+      c.textContent = c.dataset.label;
+      const isSv = !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(c.dataset.label);
+      if (isSv) speak(c.dataset.label);
+      flipped.push(c);
+      if (flipped.length === 2) {
+        const [a, b] = flipped;
+        if (a.dataset.key === b.dataset.key) {
+          setTimeout(() => {
+            a.classList.add("matched"); b.classList.add("matched");
+            reviewWord(a.dataset.key, true);
+            matched++;
+            document.getElementById("memmsg").innerHTML = `🎉 Pair! ${matched}/${pairs.length}`;
+            flipped = [];
+            if (matched === pairs.length) {
+              confetti();
+              box.innerHTML += `<button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:4})">Next: Sweden fact →</button>`;
+            }
+          }, 300);
+        } else {
+          setTimeout(() => {
+            a.classList.remove("flipped"); b.classList.remove("flipped");
+            a.textContent = "?"; b.textContent = "?";
+            flipped = [];
+          }, 900);
+        }
+      }
+    });
+  });
+}
+
+/* ===== Hunt game ===== */
+function initHunt(day) {
+  const box = document.getElementById("gamebox");
+  const targets = shuffle(day.vocab).slice(0, 5);
+  const allOptions = shuffle([...targets, ...shuffle(day.vocab).slice(0,3)]);
+  let target = targets[0], i = 0, score = 0;
+  box.innerHTML = `
+    <h3>⚔️ Viking Word Hunt!</h3>
+    <p>Älgis says a word in Swedish. Catch the right English meaning before it runs away!</p>
+    <div class="card" style="background:var(--yellow-soft); text-align:center;">
+      <div style="font-size: 32px; font-weight: 900; color: var(--blue)" id="huntword">${target.sv}</div>
+      <button class="btn small" onclick="speak('${target.sv.replace(/'/g,"\\'")}')">🔊 Hear again</button>
+    </div>
+    <div class="hunt" id="hunt"></div>
+    <p id="huntmsg" style="text-align:center; font-weight:800; margin-top:10px">Score: 0 / ${targets.length}</p>
+  `;
+  speak(target.sv);
+  function spawn() {
+    const arena = document.getElementById("hunt");
+    arena.innerHTML = "";
+    const opts = shuffle([target, ...shuffle(day.vocab.filter(v => v.sv !== target.sv)).slice(0, 3)]);
+    opts.forEach((o, j) => {
+      const mole = document.createElement("button");
+      mole.className = "mole";
+      mole.innerHTML = `${o.emoji}<br>${o.en}`;
+      mole.style.left = (10 + j*22 + Math.random()*5) + "%";
+      mole.style.top = (10 + Math.random()*60) + "%";
+      mole.addEventListener("click", () => {
+        if (o.sv === target.sv) {
+          score++;
+          reviewWord(target.sv, true);
+          i++;
+          if (i >= targets.length) {
+            confetti();
+            box.innerHTML += `<button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:4})">Next: Sweden fact →</button>`;
+            return;
+          }
+          target = targets[i];
+          document.getElementById("huntword").textContent = target.sv;
+          speak(target.sv);
+          spawn();
+        } else {
+          reviewWord(target.sv, false);
+          mole.style.background = "var(--red)"; mole.style.color = "white";
+          setTimeout(() => spawn(), 600);
+        }
+        document.getElementById("huntmsg").textContent = `Score: ${score} / ${targets.length}`;
+      });
+      arena.appendChild(mole);
+    });
+  }
+  spawn();
+}
+
+/* ===== Sentence build ===== */
+function initBuild(day) {
+  const box = document.getElementById("gamebox");
+  const words = day.phrase.sv.split(/\s+/);
+  const pool = shuffle(words.slice());
+  box.innerHTML = `
+    <h3>🧱 Build the sentence</h3>
+    <p>Drag the words in the right order to build:</p>
+    <p style="color:var(--ink-soft); font-style: italic">"${day.phrase.en}"</p>
+    <div class="sentencebox" id="target"></div>
+    <div class="wordpool" id="pool">
+      ${pool.map((w,i) => `<button class="wordchip" data-w="${w.replace(/"/g,'&quot;')}" data-i="${i}">${w}</button>`).join("")}
+    </div>
+    <p id="bmsg" style="text-align:center; font-weight:800; margin-top:10px"></p>
+    <button class="btn" id="checkbtn">✅ Check</button>
+    <button class="btn ghost small" id="resetbtn">↺ Reset</button>
+  `;
+  let chosen = [];
+  function refresh() {
+    document.getElementById("target").innerHTML = chosen.map(c => `<span class="wordchip placed">${c}</span>`).join(" ");
+  }
+  box.querySelectorAll(".wordchip").forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.disabled) return;
+      chosen.push(b.dataset.w);
+      b.disabled = true; b.style.opacity = 0.3;
+      refresh();
+    });
+  });
+  document.getElementById("checkbtn").addEventListener("click", () => {
+    const guess = chosen.join(" ").replace(/[^\w\såäöÅÄÖ]/g,"").toLowerCase();
+    const target = words.join(" ").replace(/[^\w\såäöÅÄÖ]/g,"").toLowerCase();
+    if (guess === target) {
+      document.getElementById("bmsg").innerHTML = "🎉 Perfect!";
+      speak(day.phrase.sv);
+      day.vocab.forEach(v => reviewWord(v.sv, true));
+      confetti();
+      box.innerHTML += `<button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:4})">Next: Sweden fact →</button>`;
+    } else {
+      document.getElementById("bmsg").innerHTML = "🤔 Not quite. Try again!";
+    }
+  });
+  document.getElementById("resetbtn").addEventListener("click", () => {
+    chosen = [];
+    box.querySelectorAll(".wordchip[data-w]").forEach(b => { b.disabled = false; b.style.opacity = 1; });
+    refresh();
+  });
+}
+
+/* ===== Fact ===== */
+function renderFact(day) {
+  return `
+    <h3>🇸🇪 Sweden fact of the day</h3>
+    <div class="fact">
+      <div class="icon">${day.fact.icon}</div>
+      <h3>${day.fact.title}</h3>
+      <p>${day.fact.body}</p>
+    </div>
+    <div class="bubblewrap" style="margin-top:14px">
+      <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#bo"/></svg></div>
+      <div class="bubble">Did you know that? Bo learned it from his Viking grandma!</div>
+    </div>
+    <button class="btn green big" style="margin-top:14px; width:100%" onclick="render('day',{day: DAYS[${day.day-1}], step:5})">Next: Quiz time! →</button>
+  `;
+}
+
+/* ===== Quiz ===== */
+function buildQuizQuestions(day) {
+  const p = activeProfile();
+  const level = p.level; // easy / medium / advanced
+  const count = level === "easy" ? 4 : (level === "medium" ? 5 : 6);
+  const out = [];
+  const vocab = day.vocab.slice();
+  shuffle(vocab).slice(0, count).forEach(v => {
+    const others = shuffle(DAYS.flatMap(d => d.vocab).filter(x => x.sv !== v.sv)).slice(0, 3);
+    const choices = shuffle([v.en, ...others.map(o => o.en)]);
+    out.push({
+      q: level === "easy" ? `What does ${v.emoji} ${v.sv} mean?` : `What does "${v.sv}" mean in English?`,
+      sv: v.sv, choices, correct: v.en
+    });
+  });
+  return out;
+}
+function renderQuiz(day) {
+  return `<h3>✨ Quiz time!</h3><div id="quizbox"></div>`;
+}
+function bindQuiz(day) {
+  const qs = buildQuizQuestions(day);
+  let i = 0, correct = 0;
+  function show() {
+    if (i >= qs.length) return finish();
+    const q = qs[i];
+    const box = document.getElementById("quizbox");
+    box.innerHTML = `
+      <div class="card" style="background:var(--cream)">
+        <p style="font-weight:800; margin-bottom:6px">Question ${i+1} of ${qs.length}</p>
+        <div class="bar"><div style="width:${(i/qs.length)*100}%"></div></div>
+        <h3 style="margin-top:14px; color:var(--ink); font-size: 22px">${q.q}</h3>
+        <button class="btn small" onclick="speak('${q.sv.replace(/'/g,"\\'")}')">🔊 Hear it</button>
+        <div class="qchoices">
+          ${q.choices.map((c, idx) => `<button class="qchoice" data-c="${c.replace(/"/g,'&quot;')}">${c}</button>`).join("")}
+        </div>
+      </div>
+    `;
+    speak(q.sv);
+    let answered = false;
+    box.querySelectorAll(".qchoice").forEach(b => {
+      b.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        box.querySelectorAll(".qchoice").forEach(bb => bb.style.pointerEvents = "none");
+        const ok = b.dataset.c === q.correct;
+        if (ok) {
+          b.classList.add("correct"); correct++;
+          reviewWord(q.sv, true);
+        } else {
+          b.classList.add("wrong");
+          reviewWord(q.sv, false);
+          box.querySelectorAll(".qchoice").forEach(bb => { if (bb.dataset.c === q.correct) bb.classList.add("correct"); });
+        }
+        setTimeout(() => { i++; show(); }, 1000);
+      });
+    });
+  }
+  function finish() {
+    const stars = correct === qs.length ? 3 : (correct >= Math.ceil(qs.length*0.6) ? 2 : 1);
+    const p = activeProfile();
+    p.completed[day.day] = { completed: true, stars };
+    if (p.lastDay !== day.day) {
+      // streak update
+      const last = p.lastDay || 0;
+      if (last === day.day - 1) p.streak += 1;
+      else p.streak = 1;
+      p.lastDay = day.day;
+    }
+    saveState();
+    confetti();
+    document.getElementById("quizbox").innerHTML = `
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#algis"/></svg></div>
+        <div class="bubble"><b>${correct === qs.length ? "Perfekt!" : "Bra jobbat!"}</b> You got ${correct} of ${qs.length}!</div>
+      </div>
+      <div class="card" style="text-align:center; background:var(--yellow-soft)">
+        <div style="font-size:54px">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+        <h2 style="color:var(--blue)">Day ${day.day} complete!</h2>
+        <p>Streak: ${p.streak} days 🔥</p>
+        <button class="btn green big" onclick="render('day',{day: DAYS[${day.day-1}], step:6})">See you tomorrow! →</button>
+      </div>
+    `;
+  }
+  show();
+}
+
+function renderDone(day) {
+  const p = activeProfile();
+  const next = DAYS[day.day]; // day.day is 1-indexed, so this is next day
+  return `
+    <div class="card" style="text-align:center; background: linear-gradient(135deg, var(--yellow-soft), white)">
+      <div style="font-size: 72px">🎉</div>
+      <h2 style="color:var(--blue)">Du klarade dag ${day.day}!</h2>
+      <p>You did it ${p.name}! Words learned so far: <b>${seenWordCount()}</b></p>
+      ${next ? `<button class="btn big green" onclick="render('day',{day: DAYS[${next.day-1}], step:0})">Go to Day ${next.day} →</button>` : `<button class="btn big yellow" onclick="render('map')">All done! Back to map</button>`}
+      <button class="btn" onclick="render('map')" style="margin-top:8px">Back to map</button>
+    </div>
+  `;
+}
+
+/* ============== FREE PLAY ============== */
+views.zoo = function() {
+  const animals = [
+    {sv:"älg",en:"moose",e:"🫎"}, {sv:"björn",en:"bear",e:"🐻"},
+    {sv:"räv",en:"fox",e:"🦊"}, {sv:"varg",en:"wolf",e:"🐺"},
+    {sv:"ekorre",en:"squirrel",e:"🐿️"}, {sv:"fågel",en:"bird",e:"🐦"},
+    {sv:"hund",en:"dog",e:"🐶"}, {sv:"katt",en:"cat",e:"🐱"},
+    {sv:"häst",en:"horse",e:"🐴"}, {sv:"ko",en:"cow",e:"🐄"},
+    {sv:"får",en:"sheep",e:"🐑"}, {sv:"gris",en:"pig",e:"🐷"},
+    {sv:"kanin",en:"rabbit",e:"🐰"}, {sv:"mus",en:"mouse",e:"🐭"},
+    {sv:"groda",en:"frog",e:"🐸"}, {sv:"fisk",en:"fish",e:"🐟"},
+    {sv:"orm",en:"snake",e:"🐍"}, {sv:"uggla",en:"owl",e:"🦉"},
+    {sv:"ren",en:"reindeer",e:"🦌"}, {sv:"säl",en:"seal",e:"🦭"}
+  ];
+  $app.innerHTML = `
+    ${topbar()}
+    <div class="card">
+      <h2>🦊 Swedish Word Zoo</h2>
+      <p>Tap any animal to hear its Swedish name. Älgis the moose is your guide!</p>
+      <div class="zoo">
+        ${animals.map(a => `
+          <button class="zooanim" onclick="speak('${a.sv}'); seeWord('${a.sv}')">
+            <div class="e">${a.e}</div>
+            <div class="n">${a.sv}</div>
+            <div style="font-size:11px;color:var(--ink-soft)">${a.en}</div>
+          </button>
+        `).join("")}
+      </div>
+      <button class="btn ghost small" onclick="render('map')" style="margin-top:14px">← Back</button>
+    </div>
+  `;
+};
+
+views.fikashop = function() {
+  const items = [
+    {sv:"kanelbulle",en:"cinnamon bun",e:"🥮",price:25},
+    {sv:"glass",en:"ice cream",e:"🍦",price:30},
+    {sv:"choklad",en:"chocolate",e:"🍫",price:20},
+    {sv:"saft",en:"cordial",e:"🍹",price:15},
+    {sv:"kaka",en:"cookie",e:"🍪",price:18},
+    {sv:"äpple",en:"apple",e:"🍎",price:10},
+    {sv:"smörgås",en:"sandwich",e:"🥪",price:35},
+    {sv:"juice",en:"juice",e:"🧃",price:22}
+  ];
+  let cart = [];
+  $app.innerHTML = `
+    ${topbar()}
+    <div class="card">
+      <h2>🥮 Bo's Fika Shop</h2>
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#bo"/></svg></div>
+        <div class="bubble"><b>Välkommen!</b> Vad vill du ha?</div>
+      </div>
+      <h3>Menu (meny)</h3>
+      <div class="shopgrid" id="shopgrid">
+        ${items.map(it => `
+          <button class="shopitem" data-sv="${it.sv}" data-en="${it.en}" data-price="${it.price}">
+            <div class="e">${it.e}</div>
+            <div class="n">${it.sv}</div>
+            <div style="font-size:11px;color:var(--ink-soft)">${it.en} · ${it.price} kr</div>
+          </button>
+        `).join("")}
+      </div>
+      <div class="card" style="background:var(--yellow-soft); margin-top:14px;">
+        <h3 style="color:var(--ink)">Your order</h3>
+        <ul id="cartlist" style="margin:0; padding-left:18px"></ul>
+        <p id="totalp" style="font-weight:900; color:var(--blue); margin-top:8px">Total: 0 kr</p>
+        <button class="btn green" onclick="payCart()">💳 Pay (Tack!)</button>
+        <button class="btn ghost small" onclick="render('fikashop')">↺ Reset</button>
+      </div>
+      <button class="btn ghost small" onclick="render('map')" style="margin-top:14px">← Back</button>
+    </div>
+  `;
+  document.querySelectorAll(".shopitem").forEach(b => {
+    b.addEventListener("click", () => {
+      const sv = b.dataset.sv, price = +b.dataset.price, en = b.dataset.en;
+      cart.push({ sv, en, price });
+      seeWord(sv);
+      speak("Jag vill ha " + sv);
+      updateCart();
+    });
+  });
+  function updateCart() {
+    document.getElementById("cartlist").innerHTML = cart.map(c => `<li><b>${c.sv}</b> (${c.en}) · ${c.price} kr</li>`).join("");
+    document.getElementById("totalp").textContent = "Total: " + cart.reduce((a,c)=>a+c.price,0) + " kr";
+  }
+  window.payCart = function() {
+    if (cart.length === 0) return;
+    speak("Tack så mycket! Varsågod!");
+    overlay(`<h2>Tack så mycket!</h2><p>Total: ${cart.reduce((a,c)=>a+c.price,0)} kr</p><p>Bo says: <b>Smaklig måltid!</b> (Enjoy your meal!)</p><button class="btn green" onclick="this.parentElement.parentElement.remove(); render('fikashop')">One more time?</button>`);
+    confetti();
+  };
+};
+
+views.vikinghunt = function() {
+  const vocabAll = DAYS.flatMap(d => d.vocab);
+  const seen = activeProfile().leitner;
+  const pool = vocabAll.filter(v => seen[v.sv]).length >= 8 ? vocabAll.filter(v => seen[v.sv]) : vocabAll.slice(0, 30);
+  $app.innerHTML = `
+    ${topbar()}
+    <div class="card">
+      <h2>⚔️ Viking Word Hunt</h2>
+      <p>Catch the Swedish word that matches the English! Quick, Bo's ship is sailing!</p>
+      <div id="vhgame"></div>
+      <button class="btn ghost small" onclick="render('map')" style="margin-top:14px">← Back</button>
+    </div>
+  `;
+  let target = pool[Math.floor(Math.random()*pool.length)];
+  let score = 0, missed = 0;
+  function round() {
+    if (missed >= 3) {
+      document.getElementById("vhgame").innerHTML = `
+        <div style="text-align:center">
+          <h2>Game over!</h2>
+          <p>You caught ${score} words!</p>
+          <button class="btn green" onclick="render('vikinghunt')">Play again</button>
+        </div>`;
+      return;
+    }
+    target = pool[Math.floor(Math.random()*pool.length)];
+    const opts = shuffle([target, ...shuffle(pool.filter(p=>p.sv!==target.sv)).slice(0,3)]);
+    document.getElementById("vhgame").innerHTML = `
+      <div class="card" style="background:var(--yellow-soft); text-align:center">
+        <p style="margin:0">Find the Swedish word for:</p>
+        <div style="font-size:36px; font-weight:900; color:var(--blue)">${target.emoji} ${target.en}</div>
+      </div>
+      <div class="hunt">
+        ${opts.map((o,i) => `<button class="mole" style="left:${5+i*22}%; top:${10+Math.random()*60}%" data-sv="${o.sv}">${o.sv}</button>`).join("")}
+      </div>
+      <p style="text-align:center; font-weight:800">Score: ${score} · Misses: ${missed}/3</p>
+    `;
+    document.querySelectorAll(".mole").forEach(m => {
+      m.addEventListener("click", () => {
+        if (m.dataset.sv === target.sv) {
+          speak(target.sv);
+          score++; reviewWord(target.sv, true);
+        } else {
+          missed++; reviewWord(target.sv, false);
+        }
+        round();
+      });
+    });
+  }
+  round();
+};
+
+views.flashreview = function() {
+  const due = dueWords(20);
+  const allSeen = Object.keys(activeProfile().leitner);
+  const wordList = due.length > 0 ? due : allSeen.slice(0, 10);
+  if (wordList.length === 0) {
+    $app.innerHTML = `${topbar()}<div class="card"><h2>No words yet!</h2><p>Do Day 1 first, then come back to review.</p><button class="btn" onclick="render('map')">← Map</button></div>`;
+    return;
+  }
+  $app.innerHTML = `${topbar()}<div class="card"><h2>🔁 Word Review</h2><p>${wordList.length} word${wordList.length===1?"":"s"} to practice.</p><div id="frbox"></div><button class="btn ghost small" onclick="render('map')" style="margin-top:14px">← Back</button></div>`;
+  let i = 0;
+  function show() {
+    if (i >= wordList.length) {
+      document.getElementById("frbox").innerHTML = `<div style="text-align:center;padding:20px"><h2>Klart! 🎉</h2><button class="btn green" onclick="render('flashreview')">More</button></div>`;
+      return;
+    }
+    const w = findWord(wordList[i]);
+    if (!w) { i++; show(); return; }
+    document.getElementById("frbox").innerHTML = `
+      <div class="flash">
+        <div class="emoji">${w.emoji}</div>
+        <div class="sv">${w.sv}</div>
+        <div class="ipa">say: ${w.hint}</div>
+        <div class="en" id="reveal" style="opacity:0.25">tap reveal to see English</div>
+      </div>
+      <div class="flashrow" style="margin-top:14px">
+        <button class="btn small" onclick="speak('${w.sv.replace(/'/g,"\\'")}')">🔊 Hear</button>
+        <button class="btn yellow small" onclick="document.getElementById('reveal').textContent='${w.en}'; document.getElementById('reveal').style.opacity=1">👀 Reveal</button>
+      </div>
+      <div class="flashrow" style="margin-top:14px">
+        <button class="btn red" onclick="frAns('${w.sv.replace(/'/g,"\\'")}', false)">😢 No</button>
+        <button class="btn green" onclick="frAns('${w.sv.replace(/'/g,"\\'")}', true)">😄 Yes</button>
+      </div>
+      <p style="text-align:center;color:var(--ink-soft)">${i+1} / ${wordList.length}</p>
+    `;
+    speak(w.sv);
+  }
+  window.frAns = function(sv, ok) { reviewWord(sv, ok); i++; show(); };
+  show();
+};
+
+/* ============== FAMILY MODE ============== */
+const FAMILY_SCRIPTS = [
+  {
+    title: "Fika at Mormor's house",
+    setting: "Mormor offers everyone a treat. Each girl plays one role!",
+    roles: ["Mormor (Elisabeth)", "Hungry kid (Isabelle)", "Polite kid (Victoria)"],
+    lines: [
+      { role: 0, sv: "Hej små vänner! Vill ni ha fika?", en: "Hi little friends! Do you want fika?" },
+      { role: 1, sv: "Ja! Jag är jättehungrig!", en: "Yes! I am super hungry!" },
+      { role: 2, sv: "Snälla, kan jag få en kanelbulle?", en: "Please, may I have a cinnamon bun?" },
+      { role: 0, sv: "Visst! Vad vill ni dricka?", en: "Of course! What do you want to drink?" },
+      { role: 1, sv: "Jag vill ha saft, tack!", en: "I want cordial, please!" },
+      { role: 2, sv: "Jag vill ha mjölk, tack!", en: "I want milk, please!" },
+      { role: 0, sv: "Varsågoda! Smaklig måltid!", en: "Here you go! Enjoy your meal!" },
+      { role: 1, sv: "Tack så mycket, mormor!", en: "Thank you so much, grandma!" },
+      { role: 2, sv: "Det är jättegott!", en: "It is super tasty!" }
+    ]
+  },
+  {
+    title: "Forest walk with Älgis the moose",
+    setting: "Three girls walk in the forest and meet a moose!",
+    roles: ["Älgis the moose (Elisabeth)", "Brave kid (Isabelle)", "Curious kid (Victoria)"],
+    lines: [
+      { role: 1, sv: "Titta! En älg i skogen!", en: "Look! A moose in the forest!" },
+      { role: 2, sv: "Hej älg! Vad heter du?", en: "Hi moose! What is your name?" },
+      { role: 0, sv: "Hej! Jag heter Älgis. Trevligt att träffas!", en: "Hi! My name is Älgis. Nice to meet you!" },
+      { role: 1, sv: "Var bor du?", en: "Where do you live?" },
+      { role: 0, sv: "Jag bor i skogen, vid sjön.", en: "I live in the forest, by the lake." },
+      { role: 2, sv: "Får vi se sjön?", en: "May we see the lake?" },
+      { role: 0, sv: "Ja, kom! Den är vacker idag.", en: "Yes, come! It is beautiful today." },
+      { role: 1, sv: "Tack, Älgis! Du är snäll.", en: "Thanks, Älgis! You are kind." }
+    ]
+  },
+  {
+    title: "Ordering ice cream",
+    setting: "Three sisters at the kiosk on a hot summer day!",
+    roles: ["Ice cream seller (Elisabeth)", "Big sister (Isabelle)", "Little sister (Victoria)"],
+    lines: [
+      { role: 0, sv: "Hej! Vad vill ni ha?", en: "Hi! What do you want?" },
+      { role: 1, sv: "Hej! Vi vill ha glass, tack.", en: "Hi! We want ice cream, please." },
+      { role: 0, sv: "Vilken smak? Choklad, jordgubbe eller vanilj?", en: "Which flavor? Chocolate, strawberry, or vanilla?" },
+      { role: 2, sv: "Jag vill ha jordgubbe!", en: "I want strawberry!" },
+      { role: 1, sv: "Jag vill ha choklad, tack.", en: "I want chocolate, please." },
+      { role: 0, sv: "Det blir trettio kronor, tack.", en: "That will be thirty kronor, please." },
+      { role: 1, sv: "Varsågod!", en: "Here you go!" },
+      { role: 0, sv: "Tack! Smaklig glass!", en: "Thanks! Enjoy your ice cream!" },
+      { role: 2, sv: "Mmmm, jätte god!", en: "Mmmm, super tasty!" }
+    ]
+  }
+];
+
+views.family = function() {
+  $app.innerHTML = `
+    ${state.activeProfileId ? topbar() : ""}
+    <div class="card">
+      <h2>👯‍♀️ Family Mode</h2>
+      <div class="bubblewrap">
+        <div class="mini"><svg viewBox="0 0 200 200" style="width:64px"><use href="#bo"/></svg></div>
+        <div class="bubble">All three girls play together! Pick a roleplay to read out loud, or play the rotating team quiz.</div>
+      </div>
+      <div class="tabs" style="margin-top:16px">
+        <button class="active" onclick="familyTab(this, 'roleplays')">🎭 Roleplays</button>
+        <button onclick="familyTab(this, 'teamquiz')">🏆 Team Quiz</button>
+      </div>
+      <div id="famtab">${renderRoleplays()}</div>
+      <button class="btn ghost small" onclick="render('home')" style="margin-top:14px">← Back home</button>
+    </div>
+  `;
+};
+
+function familyTab(btn, tab) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  if (tab === "roleplays") document.getElementById("famtab").innerHTML = renderRoleplays();
+  else document.getElementById("famtab").innerHTML = renderTeamQuiz();
+  if (tab === "teamquiz") setTimeout(startTeamQuiz, 50);
+}
+
+function renderRoleplays() {
+  return FAMILY_SCRIPTS.map((s, i) => `
+    <div class="card" style="background:var(--cream); border: 3px solid var(--yellow);">
+      <h3 style="color:var(--blue)">${s.title}</h3>
+      <p style="color:var(--ink-soft); margin: 4px 0">${s.setting}</p>
+      <p style="font-size:13px"><b>Roles:</b> ${s.roles.join(" · ")}</p>
+      <button class="btn pink" onclick="playRoleplay(${i})">🎬 Start scene</button>
+    </div>
+  `).join("");
+}
+
+function playRoleplay(idx) {
+  const s = FAMILY_SCRIPTS[idx];
+  let line = 0;
+  function show() {
+    const target = document.getElementById("famtab");
+    if (line >= s.lines.length) {
+      target.innerHTML = `
+        <div class="card" style="text-align:center; background:var(--yellow-soft)">
+          <h2>🎉 Bravo! Bravissimo!</h2>
+          <p>Great teamwork! You can play this scene again, or try a different one.</p>
+          <button class="btn green" onclick="playRoleplay(${idx})">Play again</button>
+          <button class="btn" onclick="document.getElementById('famtab').innerHTML = renderRoleplays()">Pick another</button>
+        </div>
+      `;
+      confetti();
+      return;
+    }
+    const ln = s.lines[line];
+    target.innerHTML = `
+      <div class="card" style="background:white; border: 3px solid var(--pink)">
+        <p style="color: var(--pink); font-weight:900; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">${s.roles[ln.role]} says:</p>
+        <p style="font-size: 26px; font-weight: 900; color: var(--blue); margin: 10px 0">${ln.sv}</p>
+        <p style="color: var(--ink-soft); font-style: italic">"${ln.en}"</p>
+        <button class="btn yellow" onclick="speak('${ln.sv.replace(/'/g,"\\'")}')">🔊 Hear it</button>
+        <button class="btn green" onclick="nextLine_${idx}()">Next line →</button>
+        <p style="text-align:right; color:var(--ink-soft); margin-top:8px">Line ${line+1} / ${s.lines.length}</p>
+      </div>
+    `;
+    speak(ln.sv);
+  }
+  window["nextLine_" + idx] = function() { line++; show(); };
+  show();
+}
+
+function renderTeamQuiz() {
+  return `
+    <div class="card" style="background:var(--cream)">
+      <h3>🏆 Team Quiz</h3>
+      <p>10 questions. Each girl takes a turn answering. Together you try to beat the team high score!</p>
+      <button class="btn pink big" onclick="startTeamQuiz()">Start team quiz</button>
+      <p id="famscore" style="margin-top: 10px; font-weight: 800">High score: ${state.teamHigh || 0} / 10</p>
+    </div>
+  `;
+}
+
+function startTeamQuiz() {
+  const target = document.getElementById("famtab");
+  if (!target) return;
+  const allVocab = DAYS.flatMap(d => d.vocab);
+  const qs = shuffle(allVocab).slice(0, 10).map(v => {
+    const others = shuffle(allVocab.filter(x => x.sv !== v.sv)).slice(0,3);
+    return { sv: v.sv, en: v.en, emoji: v.emoji, choices: shuffle([v.en, ...others.map(o=>o.en)]), correct: v.en };
+  });
+  const turnOrder = ["Elisabeth", "Isabelle", "Victoria"];
+  let i = 0, score = 0;
+  function show() {
+    if (i >= qs.length) {
+      state.teamHigh = Math.max(state.teamHigh || 0, score); saveState();
+      target.innerHTML = `
+        <div class="card" style="text-align:center; background:var(--yellow-soft)">
+          <h2>🏆 Team finished!</h2>
+          <p style="font-size:48px">${score} / ${qs.length}</p>
+          <p>${score === qs.length ? "Perfect run! Vikings would be proud!" : score >= 7 ? "Great teamwork!" : "Bra jobbat! Try again to beat your score!"}</p>
+          <p><b>High score:</b> ${state.teamHigh}</p>
+          <button class="btn green" onclick="startTeamQuiz()">Play again</button>
+          <button class="btn" onclick="document.getElementById('famtab').innerHTML = renderTeamQuiz()">Back</button>
+        </div>
+      `;
+      confetti();
+      return;
+    }
+    const q = qs[i];
+    const who = turnOrder[i % 3];
+    target.innerHTML = `
+      <div class="card" style="background:white">
+        <p style="color:var(--pink); font-weight:900; font-size: 14px">👉 ${who}'s turn!</p>
+        <h3 style="color:var(--ink); font-size: 22px; margin: 8px 0">What does "${q.sv}" mean?</h3>
+        <button class="btn small" onclick="speak('${q.sv.replace(/'/g,"\\'")}')">🔊 Hear it</button>
+        <div class="qchoices">
+          ${q.choices.map(c => `<button class="qchoice" data-c="${c.replace(/"/g,'&quot;')}">${c}</button>`).join("")}
+        </div>
+        <p style="text-align:right; color:var(--ink-soft); margin-top: 8px">Question ${i+1}/${qs.length} · Team score: ${score}</p>
+      </div>
+    `;
+    speak(q.sv);
+    let answered = false;
+    target.querySelectorAll(".qchoice").forEach(b => {
+      b.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        target.querySelectorAll(".qchoice").forEach(bb => bb.style.pointerEvents="none");
+        if (b.dataset.c === q.correct) { b.classList.add("correct"); score++; }
+        else {
+          b.classList.add("wrong");
+          target.querySelectorAll(".qchoice").forEach(bb => { if (bb.dataset.c === q.correct) bb.classList.add("correct"); });
+        }
+        setTimeout(() => { i++; show(); }, 1000);
+      });
+    });
+  }
+  show();
+}
+
+/* ============== BOOT ============== */
+if (state.activeProfileId) render("map"); else render("home");
+</script>
+</body>
+</html>
